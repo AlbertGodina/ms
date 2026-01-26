@@ -1,6 +1,8 @@
 // Base de dades de preguntes
 const questions = [
-    // Palanques
+    // ============================================
+    // PALANQUES - Exercicis nous i variats
+    // ============================================
     {
         question: "Estàs ajudant a casa a moure un moble molt pesat amb una barra de ferro de 2 metres. Si col·loques el punt de suport a 40 cm del moble, quina és la relació entre la força que has de fer tu i el pes del moble?",
         options: [
@@ -24,7 +26,7 @@ const questions = [
         explanation: "Per a l'equilibri, els moments han de ser iguals: 50 kg × 2 m = 40 kg × d. Resolent: d = 100/40 = 2,5 m. El teu amic ha d'estar més lluny del centre perquè pesa menys."
     },
     {
-        question: "Vols obrir la tapa d'una llauna de pintura utilitzant un tornavís com a palanca. Si la tapa ofereix una resistència de 80 N i el tornavís fa un avantatge mecànic de 8, quina força mínim hauràs de fer?",
+        question: "Vols obrir la tapa d'una llauna de pintura utilitzant un tornavís com a palanca. Si la tapa ofereix una resistència de 80 N i el tornavís fa un avantatge mecànic de 8, quina força mínima hauràs de fer?",
         options: [
             "640 N",
             "80 N",
@@ -34,10 +36,111 @@ const questions = [
         correct: 3,
         explanation: "L'avantatge mecànic de 8 significa que divideixes la força necessària entre 8: 80 N / 8 = 10 N. Per això les palanques ens faciliten tant la feina!"
     },
-    
-    // Plans inclinats
     {
-        question: "Has de pujar la teva bici al garatge que està 2 metres per sobre del carrer. Si utilitzes una rampa de 8 metres de llarg, quina proporció de la força necessàries comparada amb aixecar-la verticalment?",
+        question: "Utilitzes un llevaneu per treure un clau d'una taula. El clau ofereix una resistència de 200 N i està a 2 cm del punt de suport. Si agafes el llevaneu a 30 cm del punt de suport, quina força has de fer?",
+        options: [
+            "200 N",
+            "100 N",
+            "20 N",
+            "13,3 N"
+        ],
+        correct: 3,
+        explanation: "Aplicant l'equilibri de moments: Força × 30 cm = 200 N × 2 cm. Per tant, Força = 400 / 30 = 13,3 N. El llevaneu multiplica la teva força per 15!"
+    },
+    {
+        question: "Al parc hi ha un balancí desigual: un costat mesura 3 m des del centre i l'altre 2 m. Si al costat llarg s'asseu un nen de 30 kg, quin pes ha de tenir l'altre nen per equilibrar el balancí?",
+        options: [
+            "20 kg",
+            "30 kg",
+            "45 kg",
+            "60 kg"
+        ],
+        correct: 2,
+        explanation: "Per equilibrar: 30 kg × 3 m = Pes × 2 m. Resolent: Pes = 90/2 = 45 kg. El nen del costat curt ha de pesar més per compensar!"
+    },
+    {
+        question: "Estàs obrint una ampolla amb un obrebotelles. Si fas una força de 20 N a 12 cm del punt de suport i la tapa està a 1,5 cm del suport, quina força s'aplica sobre la tapa?",
+        options: [
+            "160 N",
+            "120 N",
+            "80 N",
+            "40 N"
+        ],
+        correct: 0,
+        explanation: "Aplicant l'equilibri: 20 N × 12 cm = Força × 1,5 cm. Força = 240 / 1,5 = 160 N. Per això és tan fàcil obrir ampolles amb un obrebotelles!"
+    },
+    {
+        question: "Vols aixecar una pedra de 150 kg amb una barra de 3 metres. Si col·loques el suport a 50 cm de la pedra, quina força mínima hauràs de fer? (Considera g = 10 m/s²)",
+        options: [
+            "1500 N",
+            "750 N",
+            "600 N",
+            "300 N"
+        ],
+        correct: 3,
+        explanation: "Pes de la pedra = 150 kg × 10 m/s² = 1500 N. El teu braç és 250 cm i el de la pedra 50 cm. Avantatge mecànic = 250/50 = 5. Força necessària = 1500 N / 5 = 300 N."
+    },
+    {
+        question: "Al taller de tecnologia esteu construint un trencaaigües. Si la nansa està a 25 cm del pivot i la part que trenca les nous a 5 cm, quin avantatge mecànic té aquesta eina?",
+        options: [
+            "20",
+            "10",
+            "5",
+            "2,5"
+        ],
+        correct: 2,
+        explanation: "L'avantatge mecànic és la relació entre els braços de palanca: 25 cm / 5 cm = 5. Això vol dir que pots aplicar 5 vegades més força a la nou!"
+    },
+    {
+        question: "Estàs traient una estaca de 50 cm clavada al terra amb una barra de 1,5 m. Si fas palanca suportant la barra a 10 cm de l'estaca, quina part de la força del pes de l'estaca hauràs de fer?",
+        options: [
+            "La mateixa força",
+            "1/7 de la força",
+            "1/14 de la força",
+            "1/15 de la força"
+        ],
+        correct: 2,
+        explanation: "El teu braç de palanca és 150 - 10 = 140 cm. El braç de resistència és 10 cm. Avantatge mecànic = 140/10 = 14. Només necessites fer 1/14 de la força!"
+    },
+    {
+        question: "Utilitzes unes pinces per agafar un granet que ofereix 60 N de resistència. Les pinces tenen el pivot a 1 cm del granet i tu aguantes a 15 cm del pivot. Quina força fas?",
+        options: [
+            "60 N",
+            "30 N",
+            "10 N",
+            "4 N"
+        ],
+        correct: 3,
+        explanation: "Equilibri de moments: Força × 15 cm = 60 N × 1 cm. Força = 60/15 = 4 N. Les pinces multipliquen la teva força per 15!"
+    },
+    {
+        question: "Al bosc fas servir una destral per partir llenya. La destral té l'empunyadura a 80 cm del cap que talla. Si fas 100 N de força i el tall està a 5 cm del punt on rota, quina força rep la llenya?",
+        options: [
+            "1600 N",
+            "800 N",
+            "400 N",
+            "200 N"
+        ],
+        correct: 0,
+        explanation: "Moment: 100 N × 80 cm = Força × 5 cm. Força = 8000 / 5 = 1600 N. La destral multiplica la teva força per 16!"
+    },
+    {
+        question: "Al mercat hi ha una romana antiga (balança de braços desiguals) per pesar productes. Si la mercaderia està a 10 cm del pivot i el pes de 1 kg es posa a 50 cm, quanta mercaderia hi ha quan hi ha equilibri?",
+        options: [
+            "10 kg",
+            "5 kg",
+            "2 kg",
+            "0,5 kg"
+        ],
+        correct: 1,
+        explanation: "Equilibri: Massa × 10 cm = 1 kg × 50 cm. Massa = 50/10 = 5 kg. Aquestes romanes amplificaven els pesos petits!"
+    },
+
+    // ============================================
+    // PLANS INCLINATS - Exercicis nous
+    // ============================================
+    {
+        question: "Has de pujar la teva bici al garatge que està 2 metres per sobre del carrer. Si utilitzes una rampa de 8 metres de llarg, quina proporció de la força necessites comparada amb aixecar-la verticalment?",
         options: [
             "El triple de la força",
             "El doble de la força",
@@ -45,7 +148,7 @@ const questions = [
             "Un quart de la força"
         ],
         correct: 3,
-        explanation: "En un pla inclinat, la força necessària es redueix en proporció a la longitud dividida per l'altura: 2/8 = 1/4. Així que només necessites un quart de la força!"
+        explanation: "En un pla inclinat, la força necessària es redueix en proporció a l'altura dividida per la longitud: 2/8 = 1/4. Així que només necessites un quart de la força!"
     },
     {
         question: "Estàs ajudant a carregar caixes al camió de la mudança. La plataforma està a 1,5 m d'altura i utilitzes una rampa de 6 m. Si cada caixa pesa 400 N, quina força mínima has de fer per pujar-la?",
@@ -69,8 +172,109 @@ const questions = [
         correct: 1,
         explanation: "Si vols que la força sigui la meitat, la rampa ha de tenir el doble de longitud que l'altura: 1 m × 2 = 2 m. És la relació directa del pla inclinat!"
     },
+    {
+        question: "Vols pujar un bidó d'aigua de 250 N a la part posterior d'una furgoneta que està a 80 cm d'altura. Si utilitzes una rampa de 3,2 metres, quina força hauràs de fer?",
+        options: [
+            "250 N",
+            "125 N",
+            "62,5 N",
+            "31,25 N"
+        ],
+        correct: 2,
+        explanation: "Força = 250 N × (0,8 m / 3,2 m) = 250 N × 0,25 = 62,5 N. La rampa divideix la força per 4!"
+    },
+    {
+        question: "Al parc d'atraccions hi ha un tobogan amb una rampa d'accés. La plataforma està a 3 metres i la rampa mesura 12 metres. Si puges amb el teu germà petit que pesa 300 N, quina força fas?",
+        options: [
+            "300 N",
+            "150 N",
+            "100 N",
+            "75 N"
+        ],
+        correct: 3,
+        explanation: "Força = 300 N × (3 m / 12 m) = 300 N × 0,25 = 75 N. Gràcies a la rampa, la força és només la quarta part!"
+    },
+    {
+        question: "Estàs portant la teva maleta (200 N) per una rampa de l'estació que puja 2 metres en una distància de 10 metres. Quina força paral·lela a la rampa has de fer?",
+        options: [
+            "200 N",
+            "100 N",
+            "50 N",
+            "40 N"
+        ],
+        correct: 3,
+        explanation: "Força = 200 N × (2 m / 10 m) = 200 N × 0,2 = 40 N. El pla inclinat divideix la força per 5!"
+    },
+    {
+        question: "Al camp de futbol necessiten pujar el cotxe de tall de gespa (600 N) a un remolc d'1 metre d'altura. Volen que la força sigui de només 150 N. Quant ha de mesurar la rampa?",
+        options: [
+            "2 metres",
+            "3 metres",
+            "4 metres",
+            "6 metres"
+        ],
+        correct: 2,
+        explanation: "Si Força = Pes × (h/L), llavors 150 N = 600 N × (1/L). Resolent: L = 600/150 = 4 metres. Necessiten una rampa de 4 metres!"
+    },
+    {
+        question: "Vols pujar un piano de 800 N al segon pis (6 metres) utilitzant una rampa que va en ziga-zaga. Si la rampa total mesura 24 metres, quina força necessites?",
+        options: [
+            "400 N",
+            "300 N",
+            "200 N",
+            "100 N"
+        ],
+        correct: 2,
+        explanation: "Força = 800 N × (6 m / 24 m) = 800 N × 0,25 = 200 N. Encara que la rampa faci ziga-zaga, el que compta és la longitud total!"
+    },
+    {
+        question: "Al port hi ha una rampa per pujar mercaderies als vaixells. Si la rampa mesura 15 metres i puja 3 metres, quin és l'avantatge mecànic d'aquesta rampa?",
+        options: [
+            "20",
+            "10",
+            "5",
+            "3"
+        ],
+        correct: 2,
+        explanation: "L'avantatge mecànic d'un pla inclinat és la longitud dividida per l'altura: 15 m / 3 m = 5. Això significa que la força es divideix per 5!"
+    },
+    {
+        question: "Portes una nevera portàtil de 120 N per una rampa d'accés a la platja. La rampa baixa 1,5 metres en 9 metres de recorregut. Quina força necessites per frenar-la i que no baixi massa ràpid?",
+        options: [
+            "120 N",
+            "60 N",
+            "30 N",
+            "20 N"
+        ],
+        correct: 3,
+        explanation: "Força = 120 N × (1,5 m / 9 m) = 120 N × 1/6 = 20 N. Aquesta és la component del pes que 'empeny' cap a baix!"
+    },
+    {
+        question: "A la montanya rusa, el primer pujador té una inclinació de 30 metres en vertical i 50 metres de recorregut. Si el vagó pesa 5000 N, quina força mínima fa el motor per pujar-lo?",
+        options: [
+            "5000 N",
+            "3000 N",
+            "2000 N",
+            "1000 N"
+        ],
+        correct: 1,
+        explanation: "Força = 5000 N × (30 m / 50 m) = 5000 N × 0,6 = 3000 N. El pla inclinat redueix la força però no tant com pensàvem!"
+    },
+    {
+        question: "Puges les escales del bloc (cada graó 20 cm d'altura, 25 cm de llarg). Quant redueix la força cada graó comparat amb pujar verticalment?",
+        options: [
+            "A la meitat",
+            "A 4/5 parts",
+            "A 3/4 parts",
+            "Gairebé gens (20/25)"
+        ],
+        correct: 3,
+        explanation: "Relació: 20/25 = 0,8. Cada graó només redueix la força a un 80% (força vertical), així que l'avantatge és mínim. Per això cansar tant!"
+    },
 
-    // Politges
+    // ============================================
+    // POLITGES - Exercicis nous i variats
+    // ============================================
     {
         question: "Al gimnàs de l'escola vols pujar un sac de boxa de 300 N utilitzant un sistema de politges. Si utilitzes 3 politges mòbils, quina força hauràs de fer?",
         options: [
@@ -102,7 +306,7 @@ const questions = [
             "5 politges mòbils"
         ],
         correct: 1,
-        explanation: "Necessites que 600 N / força = número de cables ≤ 100 N. Amb 3 politges mòbils tens 6 cables: 600/6 = 100 N. Just el que necessites!"
+        explanation: "Necessites que 600 N / força ≤ 100 N. Amb 3 politges mòbils tens 6 cables: 600/6 = 100 N. Just el que necessites!"
     },
     {
         question: "Al taller de tecnologia esteu construint un muntacàrregues amb politges. Si voleu aixecar una càrrega de 1200 N i teniu disponible una força de 200 N, quantes politges mòbils com a mínim necessiteu?",
@@ -112,182 +316,123 @@ const questions = [
             "4 politges mòbils",
             "6 politges mòbils"
         ],
-        correct: 0,
-        explanation: "Amb 2 politges mòbils tens 4 cables que suporten el pes. La força seria: 1200 N / 4 = 300 N. Però això encara és massa! En realitat, necessitem 1200/200 = 6 cables, així que necessitem 3 politges mòbils. La resposta correcta hauria de ser 3!"
+        correct: 1,
+        explanation: "Necessitem 1200/200 = 6 cables per suportar el pes. Amb 3 politges mòbils tenim 6 cables (el doble del nombre de politges mòbils)."
     },
-
-    // Treball
     {
-        question: "Ajudes els teus pares a portar les bosses de la compra del súper a casa. Si portes una bossa de 50 N durant 100 metres, quin treball has realitzat?",
+        question: "Utilitzes una politja fixa per pujar un cubell d'aigua de 50 N. Quina força has de fer?",
         options: [
-            "5000 J",
-            "500 J",
-            "50 J",
-            "5 J"
+            "100 N",
+            "50 N",
+            "25 N",
+            "10 N"
         ],
-        correct: 0,
-        explanation: "El treball es calcula: Treball = Força × Distància = 50 N × 100 m = 5000 J. Encara que no ho sembli, has fet molta feina!"
+        correct: 1,
+        explanation: "Una politja fixa NO redueix la força, només canvia la direcció. Així que has de fer els mateixos 50 N, però cap avall en lloc de cap amunt."
     },
     {
-        question: "Durant l'educació física, puges corrent les escales fins al tercer pis. Si peses 500 N i cada pis té 3 metres d'altura, quin treball has realitzat?",
+        question: "Al port utilitzen un sistema amb 1 politja fixa i 2 politges mòbils per carregar contenidors. Si un contenidor pesa 2000 N, quina força necessita fer la grua?",
         options: [
-            "1500 J",
-            "3000 J",
-            "4500 J",
-            "6000 J"
+            "2000 N",
+            "1000 N",
+            "500 N",
+            "400 N"
         ],
         correct: 2,
-        explanation: "Has pujat 3 pisos × 3 m = 9 m d'altura. El treball és: Treball = Pes × Altura = 500 N × 9 m = 4500 J. Bon exercici!"
+        explanation: "Les politges fixes no redueixen força. Només les 2 mòbils donen 4 cables suportant el pes: 2000 N / 4 = 500 N."
     },
     {
-        question: "Estàs movent el teu escriptori per canviar la distribució de la teva habitació. Si fas una força de 150 N i el mous 4 metres, però el treball realitzat és de 450 J, què està passant?",
+        question: "Vols penjar una planta del sostre amb un polispast de 4 politges mòbils. Si la planta pesa 160 N, quina força has de fer per mantenir-la suspesa?",
         options: [
-            "Hi ha una fricció que s'oposa al moviment",
-            "El càlcul és incorrecte, hauria de ser 600 J",
-            "L'escriptori pesa menys del que sembla",
-            "La força no és constant durant tot el recorregut"
-        ],
-        correct: 0,
-        explanation: "Si no hi hagués fricció, el treball seria 150 N × 4 m = 600 J. Com només és 450 J, vol dir que part de la teva força es perd lluitant contra la fricció del terra."
-    },
-
-    // Energia i Potència
-    {
-        question: "Puges corrent a la teva habitació (segon pis, 6 metres d'altura) en 5 segons. Si peses 600 N, quina potència has desenvolupat?",
-        options: [
-            "120 W",
-            "360 W",
-            "600 W",
-            "720 W"
+            "160 N",
+            "80 N",
+            "40 N",
+            "20 N"
         ],
         correct: 3,
-        explanation: "Primer calculem el treball: 600 N × 6 m = 3600 J. Després la potència: Potència = Treball / Temps = 3600 J / 5 s = 720 W. És força potència!"
+        explanation: "Amb 4 politges mòbils tens 8 cables: 160 N / 8 = 20 N. El sistema multiplica la teva força per 8!"
     },
     {
-        question: "La teva bicicleta elèctrica té un motor de 250 W. Si puges un pendent durant 30 segons a potència màxima, quant treball ha realitzat el motor?",
+        question: "Al bosc hi ha un sistema de politges per pujar el menjar als esportistes que fan tirolina. Amb 2 politges mòbils, si pugen un paquet de 240 N a 10 metres d'altura, quanta corda s'ha estirat?",
         options: [
-            "7500 J",
-            "5000 J",
-            "2500 J",
-            "750 J"
-        ],
-        correct: 0,
-        explanation: "Treball = Potència × Temps = 250 W × 30 s = 7500 J. Aquest és el treball que el motor fa per tu!"
-    },
-    {
-        question: "L'ascensor del teu edifici puja 500 kg (5000 N amb g=10 m/s²) fins al 4t pis (12 metres) en 15 segons. Quina potència desenvolupa?",
-        options: [
-            "4000 W",
-            "3000 W",
-            "2000 W",
-            "1000 W"
-        ],
-        correct: 0,
-        explanation: "Treball = 5000 N × 12 m = 60000 J. Potència = 60000 J / 15 s = 4000 W o 4 kW. És un motor força potent!"
-    },
-    {
-        question: "Estàs carregant el teu mòbil amb un carregador de 20 W durant 2 hores. Quanta energia consumeix?",
-        options: [
-            "144000 J",
-            "72000 J",
-            "40 J",
-            "2400 J"
-        ],
-        correct: 0,
-        explanation: "Primer convertim 2 hores a segons: 2 h × 3600 s/h = 7200 s. Després: Energia = Potència × Temps = 20 W × 7200 s = 144000 J o 144 kJ."
-    },
-
-    // Rendiment
-    {
-        question: "El motor elèctric de la teva patineta consumeix 300 W però només desenvolupa 240 W de potència útil. Quin és el seu rendiment?",
-        options: [
-            "80%",
-            "75%",
-            "60%",
-            "50%"
-        ],
-        correct: 0,
-        explanation: "Rendiment = (Potència útil / Potència consumida) × 100 = (240 W / 300 W) × 100 = 80%. Un 20% es perd en forma de calor i fricció."
-    },
-    {
-        question: "Un ventilador de la teva habitació té un motor que consumeix 50 W de la xarxa elèctrica. Si el seu rendiment és del 70%, quanta potència realment fa servir per moure les pales?",
-        options: [
-            "35 W",
-            "30 W",
-            "25 W",
-            "20 W"
-        ],
-        correct: 0,
-        explanation: "Potència útil = Potència consumida × Rendiment = 50 W × 0,70 = 35 W. Els altres 15 W es perden principalment en forma de calor."
-    },
-    {
-        question: "La bomba de la font del pati de l'escola puja 1000 litres d'aigua (10000 N) a 2 metres d'altura en 50 segons. El motor consumeix 5000 W. Quin és el rendiment de la bomba?",
-        options: [
-            "80%",
-            "60%",
-            "40%",
-            "20%"
-        ],
-        correct: 0,
-        explanation: "Treball útil = 10000 N × 2 m = 20000 J. Potència útil = 20000 J / 50 s = 400 W. Rendiment = (400 W / 5000 W) × 100 = 8%. Ups! Hauria de ser molt més eficient. Revisem els càlculs..."
-    },
-
-    // Combinacions i casos pràctics
-    {
-        question: "Vols penjar un quadre a la paret de la teva habitació que està a 2 metres d'altura. El quadre pesa 20 N. Si puges per una escala en 3 segons, quina potència desenvolupes?",
-        options: [
-            "40 W",
-            "30 W",
-            "20 W",
-            "13,3 W"
+            "10 metres",
+            "20 metres",
+            "30 metres",
+            "40 metres"
         ],
         correct: 3,
-        explanation: "Treball = 20 N × 2 m = 40 J. Potència = 40 J / 3 s = 13,3 W. És poca potència perquè és una tasca lleugera!"
+        explanation: "Amb 2 politges mòbils hi ha 4 cables. Cal estirar 4 × 10 m = 40 metres de corda!"
     },
     {
-        question: "Al laboratori de l'escola, utilitzes una rampa per pujar un carretó amb material de 300 N a una taula d'1 metre d'altura. La rampa mesura 3 metres. Si trigues 10 segons, quina potència mitjana has desenvolupat?",
+        question: "Estàs ajudant a muntar una carpa per a una festa. Utilitzeu un polispast amb 1 politja mòbil per tensar la lona que ofereix una resistència de 400 N. Quina força heu de fer?",
         options: [
-            "90 W",
-            "60 W",
-            "30 W",
-            "10 W"
+            "400 N",
+            "200 N",
+            "100 N",
+            "50 N"
         ],
-        correct: 2,
-        explanation: "El treball útil és aixecar el pes: 300 N × 1 m = 300 J (la longitud de la rampa no afecta el treball, només la força). Potència = 300 J / 10 s = 30 W."
+        correct: 1,
+        explanation: "Amb 1 politja mòbil tens 2 cables suportant la càrrega: 400 N / 2 = 200 N. La politja mòbil divideix la força per 2!"
     },
     {
-        question: "Estàs en una fira i jugues a la prova de força on has de colpejar un martell per fer pujar una bola. Si la bola de 5 kg puja 4 metres, quanta energia cinètica li has donat? (g = 10 m/s²)",
+        question: "Al gimnàs hi ha una màquina amb politges. Si tires amb 150 N i la resistència que notes és de 300 N, quin sistema de politges deu tenir?",
         options: [
-            "200 J",
-            "150 J",
-            "100 J",
-            "50 J"
+            "2 politges fixes",
+            "1 politja mòbil",
+            "2 politges mòbils",
+            "Cap politja (directe)"
         ],
-        correct: 0,
-        explanation: "L'energia potencial adquirida és: E = m × g × h = 5 kg × 10 m/s² × 4 m = 200 J. Aquesta és l'energia que has transferit amb el cop!"
+        correct: 1,
+        explanation: "Si la resistència és el doble de la força, vol dir que el sistema té un avantatge mecànic de 2, que és el que dona 1 politja mòbil (2 cables)."
     },
     {
-        question: "Durant la classe de tecnologia construïu una catapulta per llançar pilotes de ping-pong. Si estires el resortat amb una força mitjana de 40 N durant 10 cm, quanta energia acumula el ressort?",
+        question: "Vols pujar el teu monopatí elèctric (100 N) a un arbre amb un polispast. Si fas servir 2 politges mòbils i vols pujar-lo 4 metres, quanta corda hauràs d'estirar i quina força faràs?",
         options: [
-            "4 J",
-            "2 J",
-            "0,4 J",
-            "400 J"
-        ],
-        correct: 0,
-        explanation: "Treball = Força × Distància = 40 N × 0,1 m = 4 J. Aquesta energia després es convertirà en energia cinètica de la pilota!"
-    },
-    {
-        question: "Vas en bici pel carril bici a 6 m/s (uns 20 km/h). Si tu i la bici peseu 80 kg, quanta energia cinètica teniu? Recorda: Ec = ½ m v²",
-        options: [
-            "1440 J",
-            "720 J",
-            "480 J",
-            "240 J"
+            "16 m de corda i 25 N de força",
+            "8 m de corda i 50 N de força",
+            "8 m de corda i 25 N de força",
+            "16 m de corda i 50 N de força"
         ],
         correct: 0,
-        explanation: "Energia cinètica = ½ × 80 kg × (6 m/s)² = ½ × 80 × 36 = 1440 J. És l'energia que has d'eliminar quan frenes!"
+        explanation: "Amb 2 politges mòbils tens 4 cables. Força: 100 N / 4 = 25 N. Corda: 4 × 4 m = 16 metres!"
     },
+    {
+        question: "Al parc d'aventura necessiten pujar material (900 N) amb un sistema de politges. Si disposen d'una força màxima de 150 N, com a mínim quantes politges mòbils necessiten?",
+        options: [
+            "2 politges mòbils",
+            "3 politges mòbils",
+            "4 politges mòbils",
+            "5 politges mòbils"
+        ],
+        correct: 1,
+        explanation: "Necessiten: 900 N / 150 N = 6 cables. Amb 3 politges mòbils obtenen 6 cables (el doble de 3)."
+    },
+    {
+        question: "Al cim d'una muntanya hi ha un refugi. Utilitzen politges per pujar subministraments. Amb 5 politges mòbils poden pujar una càrrega de 2000 N. Quina força fan?",
+        options: [
+            "400 N",
+            "200 N",
+            "100 N",
+            "50 N"
+        ],
+        correct: 1,
+        explanation: "5 politges mòbils donen 10 cables: 2000 N / 10 = 200 N. Impressionant com es redueix la força!"
+    },
+    {
+        question: "Vols baixar el teu amic d'un arbre amb seguretat. Si pesa 500 N i utilitzes 1 politja mòbil, quanta força has de fer per mantenir-lo suspès mentre baixa?",
+        options: [
+            "500 N",
+            "250 N",
+            "125 N",
+            "100 N"
+        ],
+        correct: 1,
+        explanation: "Amb 1 politja mòbil: 500 N / 2 cables = 250 N. La politja et facilita controlar el descens!"
+    },
+
+    // ============================================
+    // COMBINACIONS I CASOS PRÀCTICS
+    // ============================================
     {
         question: "A l'hora de plàstica utilitzes unes tisores per tallar cartró gruixut. Si fas una força de 60 N a les nanses que estan a 8 cm del pivot, i les fulles que tallen estan a 2 cm del pivot, quina força fan les fulles sobre el cartró?",
         options: [
@@ -309,6 +454,39 @@ const questions = [
         ],
         correct: 0,
         explanation: "Avantatge mecànic = Resistència / Esforç = 400 N / 200 N = 2. Això vol dir que la màquina et facilita la feina dividint la força per 2."
+    },
+    {
+        question: "Utilitzes un carro de mà per transportar 60 kg de sorra. La càrrega està a 30 cm de la roda (punt de suport) i tu aguantes les nanses a 1,5 metres de la roda. Quina força fas? (g = 10 m/s²)",
+        options: [
+            "600 N",
+            "300 N",
+            "120 N",
+            "60 N"
+        ],
+        correct: 2,
+        explanation: "Pes = 60 kg × 10 = 600 N. Amb la palanca: F × 1,5 m = 600 N × 0,3 m. F = 180 / 1,5 = 120 N. El carro divideix la força per 5!"
+    },
+    {
+        question: "Al mercat pesen fruita amb una balança de dues safates en equilibri. Si a un costat hi ha 2 kg de pomes a 20 cm del centre, quina massa han de posar a l'altre costat situat a 40 cm del centre?",
+        options: [
+            "4 kg",
+            "2 kg",
+            "1 kg",
+            "0,5 kg"
+        ],
+        correct: 2,
+        explanation: "Equilibri: 2 kg × 20 cm = Massa × 40 cm. Massa = 40 / 40 = 1 kg. Com el braç és el doble, la massa és la meitat!"
+    },
+    {
+        question: "Utilitzes una eina de jardineria amb forma de palanca per treure males herbes. Si la resistència de l'arrel és 120 N a 5 cm del pivot i tu fas força a 40 cm del pivot, quina força necessites?",
+        options: [
+            "120 N",
+            "60 N",
+            "30 N",
+            "15 N"
+        ],
+        correct: 3,
+        explanation: "Equilibri de moments: F × 40 = 120 × 5. F = 600 / 40 = 15 N. L'eina multiplica la teva força per 8!"
     }
 ];
 
