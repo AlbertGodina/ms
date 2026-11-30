@@ -2,6 +2,24 @@
 window.addEventListener('DOMContentLoaded', () => {
     console.log('Aplicació de física carregada! 🚀');
     
+    // Tema clar / fosc (segueix el sistema fins que l'usuari el canvia)
+    const themeToggle = document.getElementById('theme-toggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    function isDark() {
+        const forced = document.documentElement.getAttribute('data-theme');
+        return forced ? forced === 'dark' : prefersDark.matches;
+    }
+    function updateThemeIcon() {
+        themeToggle.textContent = isDark() ? '☀️' : '🌙';
+    }
+    themeToggle.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('tema', next); } catch (e) {}
+        updateThemeIcon();
+    });
+    updateThemeIcon();
+
     // Elements del DOM
     const startScreen = document.getElementById('start-screen');
     const practiceScreen = document.getElementById('practice-screen');

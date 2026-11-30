@@ -5,8 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exercicis de Tecnologia i Digitalització - 3r ESO</title>
     <link rel="stylesheet" href="styles.css">
+    <script>
+        // Aplica el tema desat abans de pintar la pàgina (evita parpelleig)
+        try {
+            var t = localStorage.getItem('tema');
+            if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
 </head>
 <body>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Canvia entre tema clar i fosc" title="Tema clar / fosc"></button>
     <div class="container">
         <!-- Pantalla d'inici -->
         <div id="start-screen" class="screen active">
