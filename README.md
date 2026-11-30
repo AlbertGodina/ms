@@ -4,9 +4,11 @@ Aplicació web educativa per generar exercicis aleatoris de Tecnologia i Digital
 
 ## 📚 Contingut
 
-L'aplicació inclou preguntes sobre:
-- **Màquines simples**: palanques, plans inclinats, politges
-- **Energia**: treball, potència i rendiment
+L'aplicació té dos blocs d'exercicis independents:
+- **Màquines simples**: palanques, plans inclinats, politges (`questions-maquines.js`)
+- **Treball, potència i rendiment** (`questions-energia.js`)
+
+Cada pregunta porta **etiquetes (tags)** que indiquen de què va (tema i tipus de càlcul). Es mostren sobre la pregunta i es poden usar com a filtre a la pantalla d'inici.
 - Tots els conceptes es presenten en **escenaris propers als alumnes de 14-15 anys**
 
 ## 🎮 Modes de joc
@@ -29,7 +31,9 @@ L'aplicació inclou preguntes sobre:
 fisica-en-accio/
 ├── index.html       # Pàgina principal
 ├── styles.css       # Estils i disseny
-├── questions.js     # Base de dades de preguntes
+├── questions-maquines.js  # Preguntes de màquines simples
+├── questions-energia.js   # Preguntes de treball, potència i rendiment
+├── questions.js     # Configuració dels blocs i funcions auxiliars
 ├── script.js        # Lògica de l'aplicació
 └── README.md        # Aquest fitxer
 ```
@@ -38,7 +42,7 @@ fisica-en-accio/
 
 ### Afegir noves preguntes
 
-Obre el fitxer `questions.js` i afegeix noves preguntes seguint aquest format:
+Obre `questions-maquines.js` o `questions-energia.js` (segons el bloc) i afegeix noves preguntes seguint aquest format:
 
 ```javascript
 {
@@ -50,13 +54,16 @@ Obre el fitxer `questions.js` i afegeix noves preguntes seguint aquest format:
         "Opció D"
     ],
     correct: 0,  // Índex de la resposta correcta (0-3)
+    tags: ["palanca", "força"],  // el primer és el tema; la resta, el tipus de càlcul
     explanation: "Explicació de per què aquesta és la resposta correcta."
 }
 ```
 
+Els temes de cada bloc es defineixen a `BLOCS` (`questions.js`); qualsevol altra etiqueta apareix al filtre com a «Tipus de càlcul».
+
 ### Modificar el nombre de preguntes del mode examen
 
-Al fitxer `script.js`, línia on diu `getRandomQuestions(5)`, canvia el 5 pel número que vulguis.
+Al fitxer `script.js`, a `startExamMode`, canvia el 5 de `getRandomQuestions(5, getPool())` pel número que vulguis (i el text del botó a `updatePoolInfo`).
 
 ## 🎨 Característiques
 

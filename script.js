@@ -23,6 +23,105 @@ window.addEventListener('DOMContentLoaded', () => {
     let examQuestions = [];
     let userAnswers = [];
 
+    // Bloc d'exercicis i etiquetes (tags) seleccionades
+    let activeBlock = 'maquines';
+    let selectedTags = new Set();
+
+    function escapeHtml(text) {
+        return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // Etiquetes del bloc: temes (principals) i tipus de càlcul (la resta)
+    function getBlockTags(blockKey) {
+        const bloc = BLOCS[blockKey];
+        const counts = {};
+        bloc.preguntes.forEach(q => q.tags.forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+        const temes = bloc.temes.filter(t => counts[t]);
+        const tipus = Object.keys(counts).filter(t => !bloc.temes.includes(t)).sort((a, b) => counts[b] - counts[a]);
+        return { counts, temes, tipus };
+    }
+
+    // Preguntes del bloc que compleixen el filtre d'etiquetes:
+    // dins de cada grup (temes / tipus) val qualsevol etiqueta triada; entre grups han de complir-se tots dos.
+    function getPool() {
+        const bloc = BLOCS[activeBlock];
+        const { temes, tipus } = getBlockTags(activeBlock);
+        const selTemes = temes.filter(t => selectedTags.has(t));
+        const selTipus = tipus.filter(t => selectedTags.has(t));
+        return bloc.preguntes.filter(q =>
+            (selTemes.length === 0 || q.tags.some(t => selTemes.includes(t))) &&
+            (selTipus.length === 0 || q.tags.some(t => selTipus.includes(t)))
+        );
+    }
+
+    function renderTags(containerId, tags) {
+        document.getElementById(containerId).innerHTML =
+            tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+    }
+
+    function renderBlockSelector() {
+        const container = document.getElementById('block-selector');
+        container.innerHTML = '';
+        Object.keys(BLOCS).forEach(key => {
+            const bloc = BLOCS[key];
+            const btn = document.createElement('button');
+            btn.className = 'block-btn' + (key === activeBlock ? ' active' : '');
+            btn.innerHTML = `<span class="block-icon">${bloc.icona}</span>
+                <span class="block-name">${bloc.nom}</span>
+                <span class="block-desc">${bloc.descripcio} · ${bloc.preguntes.length} preguntes</span>`;
+            btn.addEventListener('click', () => {
+                activeBlock = key;
+                selectedTags = new Set();
+                renderStartOptions();
+            });
+            container.appendChild(btn);
+        });
+    }
+
+    function renderTagFilter() {
+        const container = document.getElementById('tag-filter');
+        const { counts, temes, tipus } = getBlockTags(activeBlock);
+        container.innerHTML = '';
+
+        function addGroup(label, list) {
+            if (list.length === 0) return;
+            const row = document.createElement('div');
+            row.className = 'tag-row';
+            row.innerHTML = `<span class="tag-group-label">${label}</span>`;
+            list.forEach(t => {
+                const chip = document.createElement('button');
+                chip.className = 'chip' + (selectedTags.has(t) ? ' active' : '');
+                chip.textContent = `${t} (${counts[t]})`;
+                chip.addEventListener('click', () => {
+                    if (selectedTags.has(t)) selectedTags.delete(t); else selectedTags.add(t);
+                    renderStartOptions(false);
+                });
+                row.appendChild(chip);
+            });
+            container.appendChild(row);
+        }
+        addGroup('Tema', temes);
+        addGroup('Tipus de càlcul', tipus);
+    }
+
+    function updatePoolInfo() {
+        const pool = getPool();
+        const info = document.getElementById('pool-info');
+        info.textContent = selectedTags.size === 0
+            ? `Sortiran preguntes de tot el bloc (${pool.length}). Tria etiquetes per centrar-te en un tema.`
+            : `${pool.length} preguntes amb les etiquetes triades.`;
+        const nExam = Math.min(5, pool.length);
+        document.getElementById('exam-desc').textContent = `${nExam} preguntes sense feedback fins al final`;
+        practiceBtnStart.disabled = pool.length === 0;
+        examBtnStart.disabled = pool.length === 0;
+    }
+
+    function renderStartOptions(redrawBlocks = true) {
+        if (redrawBlocks) renderBlockSelector();
+        renderTagFilter();
+        updatePoolInfo();
+    }
+
     // Funcions principals
     function showScreen(screen) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -48,8 +147,8 @@ window.addEventListener('DOMContentLoaded', () => {
     function startExamMode() {
         console.log('Iniciant mode examen...');
         currentMode = 'exam';
-        examQuestions = getRandomQuestions(5);
-        userAnswers = new Array(5).fill(null);
+        examQuestions = getRandomQuestions(5, getPool());
+        userAnswers = new Array(examQuestions.length).fill(null);
         currentQuestionIndex = 0;
         showScreen(examScreen);
         loadExamQuestion();
@@ -57,7 +156,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
     function loadNextPracticeQuestion() {
         // Obtenir una pregunta aleatòria
-        currentQuestion = getRandomQuestions(1)[0];
+        currentQuestion = getRandomQuestions(1, getPool())[0];
+        renderTags('practice-tags', currentQuestion.tags);
         
         // Actualitzar la pregunta
         document.getElementById('practice-question').textContent = currentQuestion.question;
@@ -84,7 +184,8 @@ window.addEventListener('DOMContentLoaded', () => {
         
         // Actualitzar número de pregunta
         document.getElementById('exam-question-number').textContent = 
-            `Pregunta ${currentQuestionIndex + 1} de 5`;
+            `Pregunta ${currentQuestionIndex + 1} de ${examQuestions.length}`;
+        renderTags('exam-tags', question.tags);
         
         // Actualitzar pregunta
         document.getElementById('exam-question').textContent = question.question;
@@ -106,10 +207,10 @@ window.addEventListener('DOMContentLoaded', () => {
         
         // Actualitzar botons de navegació
         examPrevBtn.style.display = currentQuestionIndex === 0 ? 'none' : 'block';
-        examNextBtn.textContent = currentQuestionIndex === 4 ? 'Finalitzar' : 'Següent';
+        examNextBtn.textContent = currentQuestionIndex === examQuestions.length - 1 ? 'Finalitzar' : 'Següent';
         
         // Actualitzar barra de progrés
-        const progress = ((currentQuestionIndex + 1) / 5) * 100;
+        const progress = ((currentQuestionIndex + 1) / examQuestions.length) * 100;
         document.getElementById('exam-progress').style.width = `${progress}%`;
     }
 
@@ -194,7 +295,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function goToNextQuestion() {
-        if (currentQuestionIndex < 4) {
+        if (currentQuestionIndex < examQuestions.length - 1) {
             currentQuestionIndex++;
             loadExamQuestion();
         } else {
@@ -215,7 +316,7 @@ window.addEventListener('DOMContentLoaded', () => {
         });
         
         // Mostrar puntuació
-        document.getElementById('score-display').textContent = `${correctCount} / 5`;
+        document.getElementById('score-display').textContent = `${correctCount} / ${examQuestions.length}`;
         
         // Mostrar llista de resultats
         const resultsList = document.getElementById('results-list');
@@ -233,6 +334,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 : 'No s\'ha respost';
             
             resultItem.innerHTML = `
+                <div class="tags">${question.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
                 <div class="result-question">
                     ${index + 1}. ${question.question}
                 </div>
@@ -254,6 +356,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     
     // Event Listeners - afegir després de definir les funcions
+    renderStartOptions();
     practiceBtnStart.addEventListener('click', startPracticeMode);
     examBtnStart.addEventListener('click', startExamMode);
     practiceBackBtn.addEventListener('click', goToStart);

@@ -1,0 +1,221 @@
+// Base de dades de preguntes: TREBALL, POTÈNCIA I RENDIMENT
+// Cada pregunta té "tags": quin concepte es treballa (treball, potència, rendiment...)
+// i el tipus de dada o situació. Es considera g = 10 m/s².
+const questionsEnergia = [
+    {
+        question: "Empenys un carretó de la compra amb una força de 40 N durant 25 metres. Quin treball has fet?",
+        options: [
+            "65 J",
+            "1000 J",
+            "1,6 J",
+            "100 J"
+        ],
+        correct: 1,
+        tags: ["treball"],
+        explanation: "El treball és força per distància: W = F · d = 40 N × 25 m = 1000 J."
+    },
+    {
+        question: "Per pujar una caixa a una taula d'1,2 m d'alçada has fet un treball de 180 J. Quina força has hagut de fer?",
+        options: [
+            "150 N",
+            "216 N",
+            "15 N",
+            "0,007 N"
+        ],
+        correct: 0,
+        tags: ["treball", "força"],
+        explanation: "Aïllem la força de W = F · d: F = W / d = 180 J / 1,2 m = 150 N."
+    },
+    {
+        question: "Per arrossegar un sac de sorra has fet un treball de 600 J aplicant una força constant de 30 N. Quina distància has recorregut?",
+        options: [
+            "18000 m",
+            "0,05 m",
+            "20 m",
+            "570 m"
+        ],
+        correct: 2,
+        tags: ["treball", "distància"],
+        explanation: "Aïllem la distància de W = F · d: d = W / F = 600 J / 30 N = 20 m."
+    },
+    {
+        question: "Puges una motxilla de 8 kg per l'escala de l'institut: 3 plantes de 3 m cadascuna. Quin treball has fet contra el pes de la motxilla? (g = 10 m/s²)",
+        options: [
+            "72 J",
+            "240 J",
+            "720 J",
+            "2160 J"
+        ],
+        correct: 2,
+        tags: ["treball", "pes"],
+        explanation: "La força és el pes: F = m · g = 8 × 10 = 80 N. L'altura total és 3 × 3 = 9 m. Per tant W = 80 N × 9 m = 720 J."
+    },
+    {
+        question: "Un motor de grua aixeca un palet amb una força de 3000 N fins a 4 m d'altura en 6 s. Quina és la seva potència?",
+        options: [
+            "500 W",
+            "2000 W",
+            "12000 W",
+            "72000 W"
+        ],
+        correct: 1,
+        tags: ["potència", "treball"],
+        explanation: "Primer el treball: W = 3000 N × 4 m = 12000 J. Després la potència: P = W / t = 12000 J / 6 s = 2000 W."
+    },
+    {
+        question: "Quant de temps triga un motor de 500 W a fer un treball de 15000 J?",
+        options: [
+            "15 s",
+            "7 500 000 s",
+            "0,033 s",
+            "30 s"
+        ],
+        correct: 3,
+        tags: ["potència", "temps"],
+        explanation: "Aïllem el temps de P = W / t: t = W / P = 15000 J / 500 W = 30 s."
+    },
+    {
+        question: "La moto d'un amic té un motor de 36800 W. Quants cavalls de vapor (CV) són? (1 CV = 736 W)",
+        options: [
+            "27 084 800 CV",
+            "36,8 CV",
+            "0,02 CV",
+            "50 CV"
+        ],
+        correct: 3,
+        tags: ["potència", "unitats"],
+        explanation: "Per passar de watts a CV dividim entre 736: 36800 W / 736 W/CV = 50 CV."
+    },
+    {
+        question: "El forn de casa té una potència de 2 kW. Quants watts són?",
+        options: [
+            "2 W",
+            "20 W",
+            "200 W",
+            "2000 W"
+        ],
+        correct: 3,
+        tags: ["potència", "unitats"],
+        explanation: "El prefix quilo (k) significa mil: 2 kW = 2 × 1000 W = 2000 W."
+    },
+    {
+        question: "Un motor elèctric absorbeix una potència de 2 kW i té un rendiment del 85 %. Quina potència útil desenvolupa?",
+        options: [
+            "340 W",
+            "2353 W",
+            "1700 W",
+            "170 W"
+        ],
+        correct: 2,
+        tags: ["rendiment", "potència"],
+        explanation: "La potència útil és la potència total pel rendiment: P útil = 2000 W × 0,85 = 1700 W."
+    },
+    {
+        question: "Una cinta transportadora fa una força de 800 N per moure unes caixes 20 m en 8 s. El motor que la mou té una potència de 2200 W. Quin és el rendiment de la cinta?",
+        options: [
+            "72,7 %",
+            "90,9 %",
+            "110 %",
+            "9,09 %"
+        ],
+        correct: 1,
+        tags: ["rendiment", "treball", "potència"],
+        explanation: "Treball útil: 800 N × 20 m = 16000 J. Potència útil: 16000 J / 8 s = 2000 W. Rendiment: 2000 / 2200 × 100 = 90,9 %."
+    },
+    {
+        question: "Una bombeta incandescent absorbeix 60 W d'energia elèctrica i només n'emet 6 W en forma de llum. Quin és el seu rendiment?",
+        options: [
+            "90 %",
+            "54 %",
+            "10 %",
+            "1 %"
+        ],
+        correct: 2,
+        tags: ["rendiment", "transferència d'energia"],
+        explanation: "Rendiment = P útil / P total × 100 = 6 / 60 × 100 = 10 %. La resta (54 W) es perd en forma de calor."
+    },
+    {
+        question: "Un motor absorbeix 800 W i té un rendiment del 75 %. Quina potència es perd (principalment en forma de calor)?",
+        options: [
+            "600 W",
+            "1067 W",
+            "75 W",
+            "200 W"
+        ],
+        correct: 3,
+        tags: ["rendiment", "potència", "transferència d'energia"],
+        explanation: "Potència útil = 800 × 0,75 = 600 W. Potència perduda = total − útil = 800 − 600 = 200 W."
+    },
+    {
+        question: "Un ascensor i la seva càrrega pesen 900 kg i pugen 18 m en 24 s. Quina és la potència útil que desenvolupa el motor? (g = 10 m/s²)",
+        options: [
+            "675 W",
+            "6750 W",
+            "8000 W",
+            "162000 W"
+        ],
+        correct: 1,
+        tags: ["potència", "treball", "pes"],
+        explanation: "Pes: 900 × 10 = 9000 N. Treball: 9000 N × 18 m = 162000 J. Potència: 162000 J / 24 s = 6750 W."
+    },
+    {
+        question: "El motor de l'ascensor anterior absorbeix 8000 W i desenvolupa una potència útil de 6750 W. Quin és el seu rendiment?",
+        options: [
+            "27,1 %",
+            "67,5 %",
+            "84,4 %",
+            "118,5 %"
+        ],
+        correct: 2,
+        tags: ["rendiment", "potència"],
+        explanation: "Rendiment = 6750 / 8000 × 100 = 84,4 %. Recorda que mai pot ser superior al 100 %."
+    },
+    {
+        question: "Una grua tarda 10 s a pujar una càrrega al quart pis; un obrer, que la puja a pols, tarda 1 hora. Què és cert?",
+        options: [
+            "La grua fa més treball que l'obrer",
+            "L'obrer té més potència que la grua",
+            "Fan el mateix treball, però la grua té més potència",
+            "Fan el mateix treball i tenen la mateixa potència"
+        ],
+        correct: 2,
+        tags: ["treball", "potència", "conceptual"],
+        explanation: "El treball depèn de la força i de la distància, i és igual per als dos. La potència és el treball dividit pel temps: la grua el fa en molt menys temps, per tant té més potència."
+    },
+    {
+        question: "En un taller una màquina elevadora puja un cotxe de 1200 kg fins a 180 cm d'altura en 20 s. Quina potència desenvolupa? (g = 10 m/s²)",
+        options: [
+            "108 W",
+            "10800 W",
+            "21600 W",
+            "1080 W"
+        ],
+        correct: 3,
+        tags: ["potència", "treball", "pes"],
+        explanation: "Força: 1200 × 10 = 12000 N. Altura: 180 cm = 1,8 m. Treball: 12000 × 1,8 = 21600 J. Potència: 21600 J / 20 s = 1080 W."
+    },
+    {
+        question: "Pot existir en la realitat una màquina amb un rendiment del 100 %?",
+        options: [
+            "Sí, si està ben engreixada",
+            "Sí, si és elèctrica",
+            "No, sempre hi ha pèrdues, per exemple en forma de calor",
+            "No, perquè l'energia es destrueix en funcionar"
+        ],
+        correct: 2,
+        tags: ["rendiment", "transferència d'energia", "conceptual"],
+        explanation: "En tota màquina real una part de l'energia es transforma en calor (fregament, escalfament). L'energia no es destrueix, però no tota és útil, així que el rendiment sempre és inferior al 100 %."
+    },
+    {
+        question: "Una bomba hidràulica puja 500 kg d'aigua a un dipòsit situat a 6 m d'altura en 10 s. Si el seu motor absorbeix 4000 W, quin és el rendiment? (g = 10 m/s²)",
+        options: [
+            "75 %",
+            "30 %",
+            "133 %",
+            "60 %"
+        ],
+        correct: 0,
+        tags: ["rendiment", "potència", "treball"],
+        explanation: "Pes: 500 × 10 = 5000 N. Treball: 5000 × 6 = 30000 J. Potència útil: 30000 / 10 = 3000 W. Rendiment: 3000 / 4000 × 100 = 75 %."
+    }
+];

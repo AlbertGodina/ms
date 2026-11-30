@@ -15,6 +15,10 @@
                 <p class="subtitle">Màquines simples, energia, treball i potència</p>
             </div>
             
+            <div class="block-selector" id="block-selector"></div>
+            <div class="tag-filter" id="tag-filter"></div>
+            <p class="pool-info" id="pool-info"></p>
+
             <div class="mode-selector">
                 <button class="mode-btn" id="practice-btn">
                     <div class="mode-icon">🎯</div>
@@ -25,7 +29,7 @@
                 <button class="mode-btn" id="exam-btn">
                     <div class="mode-icon">📝</div>
                     <h2>Mode Examen</h2>
-                    <p>5 preguntes sense feedback fins al final</p>
+                    <p id="exam-desc">5 preguntes sense feedback fins al final</p>
                 </button>
             </div>
         </div>
@@ -38,6 +42,7 @@
             
             <div class="question-container">
                 <div class="question-number">Pregunta</div>
+                <div class="tags" id="practice-tags"></div>
                 <h2 class="question-text" id="practice-question"></h2>
                 
                 <div class="options" id="practice-options"></div>
@@ -59,6 +64,7 @@
             
             <div class="question-container">
                 <div class="question-number" id="exam-question-number">Pregunta 1 de 5</div>
+                <div class="tags" id="exam-tags"></div>
                 <h2 class="question-text" id="exam-question"></h2>
                 
                 <div class="options" id="exam-options"></div>
@@ -87,6 +93,8 @@
         </div>
     </div>
 
+    <script src="questions-maquines.js"></script>
+    <script src="questions-energia.js"></script>
     <script src="questions.js"></script>
     <script src="script.js"></script>
 </body>
