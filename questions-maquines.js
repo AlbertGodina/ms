@@ -529,5 +529,293 @@ const questionsMaquines = [
         correct: 3,
         tags: ["palanca", "força"],
         explanation: "Equilibri de moments: F × 40 = 120 × 5. F = 600 / 40 = 15 N. L'eina multiplica la teva força per 8!"
+    },
+    // ============================================
+    // PALANQUES (ampliació): graus i càlculs
+    // ============================================
+    {
+        question: "En quin tipus de palanca es troba el punt de suport entre la força aplicada i la resistència (la càrrega)?",
+        options: [
+            "Palanca de 1r grau",
+            "Palanca de 2n grau",
+            "Palanca de 3r grau",
+            "En totes les palanques"
+        ],
+        correct: 0,
+        tags: ["palanca", "grau", "conceptual"],
+        explanation: "En la palanca de 1r grau el suport és entre la força i la càrrega (gronxador, tisores, balança). En la de 2n la càrrega és entre el suport i la força, i en la de 3r la força és entre el suport i la càrrega."
+    },
+    {
+        question: "El carretó de mà (el de la construcció, amb una roda al davant) és una palanca de...",
+        options: [
+            "1r grau",
+            "2n grau",
+            "3r grau",
+            "No és una palanca"
+        ],
+        correct: 1,
+        tags: ["palanca", "grau", "conceptual"],
+        explanation: "El suport és l'eix de la roda (a un extrem), la càrrega és al mig i la força s'aplica a les nanses, a l'altre extrem. Això és una palanca de 2n grau."
+    },
+    {
+        question: "La canya de pescar és una palanca de...",
+        options: [
+            "1r grau",
+            "2n grau",
+            "3r grau",
+            "No és una palanca"
+        ],
+        correct: 2,
+        tags: ["palanca", "grau", "conceptual"],
+        explanation: "El suport és la mà de baix (a un extrem), la força s'aplica amb l'altra mà entre el suport i l'extrem, i la càrrega (el peix) és a l'extrem. Això és una palanca de 3r grau."
+    },
+    {
+        question: "Quina d'aquestes eines és una palanca de 2n grau?",
+        options: [
+            "Les tisores",
+            "El trencanous",
+            "Les pinces de cuina",
+            "El gronxador"
+        ],
+        correct: 1,
+        tags: ["palanca", "grau", "conceptual"],
+        explanation: "En el trencanous el suport és a un extrem (la frontissa), la nou és al mig i la força s'aplica a l'altre extrem: 2n grau. Les tisores i el gronxador són de 1r grau i les pinces de cuina de 3r."
+    },
+    {
+        question: "Una palanca de 3 m té la càrrega de 1200 N a un extrem i el punt de suport a 0,5 m de la càrrega. Quina força cal aplicar a l'altre extrem per equilibrar-la?",
+        options: [
+            "240 N",
+            "480 N",
+            "600 N",
+            "1500 N"
+        ],
+        correct: 0,
+        tags: ["palanca", "força"],
+        explanation: "El braç de la càrrega és 0,5 m i el de la força, 3 − 0,5 = 2,5 m. Fa · 2,5 = 1200 · 0,5, per tant Fa = 600 / 2,5 = 240 N."
+    },
+    {
+        question: "Vols aixecar una càrrega de 900 N amb una força de només 150 N. Si la càrrega és a 0,4 m del punt de suport, a quina distància del suport has d'aplicar la força?",
+        options: [
+            "0,067 m",
+            "1,5 m",
+            "5,4 m",
+            "2,4 m"
+        ],
+        correct: 3,
+        tags: ["palanca", "distància"],
+        explanation: "Llei de la palanca: Fa · da = Fr · dr. Per tant da = 900 · 0,4 / 150 = 2,4 m."
+    },
+    {
+        question: "Una palanca té un braç de força de 1,8 m i un braç de resistència de 0,3 m. Quin és el seu avantatge mecànic?",
+        options: [
+            "0,17",
+            "1,5",
+            "6",
+            "2,1"
+        ],
+        correct: 2,
+        tags: ["palanca", "avantatge mecànic"],
+        explanation: "L'avantatge mecànic és la relació entre els braços: AM = da / dr = 1,8 / 0,3 = 6. La força que cal fer és sis vegades menor que la càrrega."
+    },
+    {
+        question: "Un balancí de 4 m té el suport al centre. Un nen de 30 kg seu a un extrem. A quina distància del centre s'ha d'asseure un altre nen de 40 kg perquè el balancí quedi en equilibri?",
+        options: [
+            "1,5 m",
+            "2 m",
+            "2,67 m",
+            "1 m"
+        ],
+        correct: 0,
+        tags: ["palanca", "equilibri"],
+        explanation: "El primer nen és a 2 m del centre. Equilibri: 300 N · 2 m = 400 N · d. Per tant d = 600 / 400 = 1,5 m."
+    },
+    // ============================================
+    // PLANS INCLINATS (ampliació)
+    // ============================================
+    {
+        question: "Una caixa de 400 N es puja per una rampa de 6 m de longitud i 1,5 m d'alçada. Quina força cal fer?",
+        options: [
+            "26,7 N",
+            "100 N",
+            "300 N",
+            "1600 N"
+        ],
+        correct: 1,
+        tags: ["pla inclinat", "força"],
+        explanation: "F = P · h / s = 400 · 1,5 / 6 = 100 N."
+    },
+    {
+        question: "Cal pujar un moble de 600 N a una furgoneta que té el terra a 90 cm d'altura. L'operari només pot fer una força de 180 N. Quina és la longitud mínima de la rampa?",
+        options: [
+            "0,27 m",
+            "1,2 m",
+            "6 m",
+            "3 m"
+        ],
+        correct: 3,
+        tags: ["pla inclinat", "longitud de la rampa"],
+        explanation: "De F = P · h / s s'aïlla s = P · h / F = 600 · 0,9 / 180 = 3 m (recorda passar 90 cm a 0,9 m)."
+    },
+    {
+        question: "Una rampa de 8 m de llarg salva un desnivell de 2 m. Quin és el seu avantatge mecànic?",
+        options: [
+            "0,25",
+            "4",
+            "6",
+            "16"
+        ],
+        correct: 1,
+        tags: ["pla inclinat", "avantatge mecànic"],
+        explanation: "AM = longitud / alçada = 8 / 2 = 4. La força necessària és quatre vegades menor que el pes."
+    },
+    {
+        question: "Si allarguem una rampa mantenint la mateixa alçada, què passa?",
+        options: [
+            "La força augmenta i el camí s'escurça",
+            "La força no canvia",
+            "La força disminueix i el camí s'allarga",
+            "La força i el camí disminueixen"
+        ],
+        correct: 2,
+        tags: ["pla inclinat", "conceptual"],
+        explanation: "F = P · h / s: si la longitud s augmenta, la força disminueix. Però el camí que cal recórrer és més llarg: la rampa no estalvia treball."
+    },
+    {
+        question: "Una persona de 70 kg en una cadira de rodes de 20 kg puja per una rampa de 5 m de llarg i 0,5 m d'alçada. Quina és la força mínima que cal fer? (g = 10 m/s²)",
+        options: [
+            "900 N",
+            "450 N",
+            "9 N",
+            "90 N"
+        ],
+        correct: 3,
+        tags: ["pla inclinat", "força"],
+        explanation: "La massa total és 90 kg, per tant el pes és 900 N. F = 900 · 0,5 / 5 = 90 N."
+    },
+    {
+        question: "Per pujar un bidó de 1500 N s'utilitza una rampa amb un avantatge mecànic de 5. Quina força s'ha d'aplicar?",
+        options: [
+            "7500 N",
+            "300 N",
+            "1495 N",
+            "30 N"
+        ],
+        correct: 1,
+        tags: ["pla inclinat", "força", "avantatge mecànic"],
+        explanation: "F = pes / AM = 1500 / 5 = 300 N."
+    },
+    // ============================================
+    // POLITGES I POLISPASTS (ampliació)
+    // ============================================
+    {
+        question: "Quina és la funció d'una politja fixa simple?",
+        options: [
+            "Multiplicar la força per dos",
+            "Canviar la direcció de la força",
+            "Reduir el treball necessari",
+            "Reduir a la meitat el pes de la càrrega"
+        ],
+        correct: 1,
+        tags: ["politja", "conceptual"],
+        explanation: "La politja fixa només canvia el sentit de la força (tirem cap avall per pujar). La força que cal fer és igual al pes: F = P."
+    },
+    {
+        question: "Una politja fixa simple aixeca una caixa de 25 kg. Quina força cal fer? (g = 10 m/s²)",
+        options: [
+            "125 N",
+            "250 N",
+            "25 N",
+            "500 N"
+        ],
+        correct: 1,
+        tags: ["politja", "força"],
+        explanation: "Amb una politja fixa F = P = 25 · 10 = 250 N."
+    },
+    {
+        question: "Un polispast amb una politja fixa i una de mòbil (avantatge mecànic 2) aixeca una càrrega de 800 N. Quina força cal fer?",
+        options: [
+            "1600 N",
+            "800 N",
+            "400 N",
+            "200 N"
+        ],
+        correct: 2,
+        tags: ["politja", "força"],
+        explanation: "F = P / 2 = 800 / 2 = 400 N."
+    },
+    {
+        question: "Un polispast amb 3 politges mòbils (i 3 de fixes) aixeca una càrrega de 1200 N. Quina força cal fer?",
+        options: [
+            "400 N",
+            "600 N",
+            "200 N",
+            "3600 N"
+        ],
+        correct: 2,
+        tags: ["politja", "força"],
+        explanation: "Amb 3 politges mòbils l'avantatge mecànic és 2 · 3 = 6. F = 1200 / 6 = 200 N."
+    },
+    {
+        question: "Quin és l'avantatge mecànic d'un polispast amb 4 politges mòbils?",
+        options: [
+            "4",
+            "16",
+            "8",
+            "2"
+        ],
+        correct: 2,
+        tags: ["politja", "avantatge mecànic"],
+        explanation: "Amb n politges mòbils l'avantatge mecànic és 2n = 2 · 4 = 8."
+    },
+    {
+        question: "Per pujar una càrrega 3 m amb un polispast d'avantatge mecànic 4, quanta corda s'ha d'estirar?",
+        options: [
+            "3 m",
+            "12 m",
+            "0,75 m",
+            "7 m"
+        ],
+        correct: 1,
+        tags: ["politja", "corda"],
+        explanation: "La corda que s'estira és l'avantatge mecànic per l'altura: 4 · 3 = 12 m. Es fa menys força, però s'ha d'estirar més corda."
+    },
+    {
+        question: "Vols pujar una càrrega de 2400 N fent una força de 300 N. Quantes politges mòbils, com a mínim, ha de tenir el polispast?",
+        options: [
+            "2",
+            "4",
+            "8",
+            "16"
+        ],
+        correct: 1,
+        tags: ["politja", "nombre de politges"],
+        explanation: "AM = 2400 / 300 = 8 = 2n, per tant n = 4 politges mòbils."
+    },
+    {
+        question: "Un polispast permet fer la meitat de força. Què passa amb la corda que cal estirar?",
+        options: [
+            "Cal estirar la meitat de corda",
+            "Cal estirar la mateixa corda",
+            "Cal estirar el doble de corda",
+            "Cal estirar el triple de corda"
+        ],
+        correct: 2,
+        tags: ["politja", "corda", "conceptual"],
+        explanation: "Quan es redueix la força a la meitat, la distància a recórrer es duplica: el treball (força · distància) es manté."
+    },
+    // ============================================
+    // CONCEPTE COMÚ
+    // ============================================
+    {
+        question: "Què tenen en comú totes les màquines simples (palanca, pla inclinat, politja)?",
+        options: [
+            "Estalvien treball",
+            "Permeten fer menys força, però no estalvien treball",
+            "Augmenten l'energia total",
+            "Funcionen sense fregament"
+        ],
+        correct: 1,
+        tags: ["palanca", "pla inclinat", "politja", "conceptual"],
+        explanation: "Les màquines simples multipliquen la força, però a canvi s'ha de recórrer una distància més gran. El treball (força · distància) és el mateix, o una mica més gran si hi ha fregament."
     }
 ];

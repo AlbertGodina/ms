@@ -1,6 +1,5 @@
 // Inicialitzar l'aplicació
 window.addEventListener('DOMContentLoaded', () => {
-    console.log('Aplicació de física carregada! 🚀');
     
     // Tema clar / fosc (segueix el sistema fins que l'usuari el canvia)
     const themeToggle = document.getElementById('theme-toggle');
@@ -10,7 +9,7 @@ window.addEventListener('DOMContentLoaded', () => {
         return forced ? forced === 'dark' : prefersDark.matches;
     }
     function updateThemeIcon() {
-        themeToggle.textContent = isDark() ? '☀️' : '🌙';
+        document.getElementById('theme-label').textContent = isDark() ? 'Mode clar' : 'Mode fosc';
     }
     themeToggle.addEventListener('click', () => {
         const next = isDark() ? 'light' : 'dark';
@@ -84,9 +83,13 @@ window.addEventListener('DOMContentLoaded', () => {
             const bloc = BLOCS[key];
             const btn = document.createElement('button');
             btn.className = 'block-btn' + (key === activeBlock ? ' active' : '');
-            btn.innerHTML = `<span class="block-icon">${bloc.icona}</span>
-                <span class="block-name">${bloc.nom}</span>
-                <span class="block-desc">${bloc.descripcio} · ${bloc.preguntes.length} preguntes</span>`;
+            btn.setAttribute('aria-pressed', key === activeBlock ? 'true' : 'false');
+            btn.innerHTML = `<span class="block-radio" aria-hidden="true"></span>
+                <span class="block-text">
+                    <span class="block-name">${bloc.nom}</span>
+                    <span class="block-desc">${bloc.descripcio}</span>
+                </span>
+                <span class="block-count">${bloc.preguntes.length}<small>preguntes</small></span>`;
             btn.addEventListener('click', () => {
                 activeBlock = key;
                 selectedTags = new Set();
@@ -280,7 +283,7 @@ window.addEventListener('DOMContentLoaded', () => {
         
         feedbackDiv.className = 'feedback show ' + (isCorrect ? 'correct' : 'incorrect');
         feedbackDiv.innerHTML = `
-            <div class="feedback-title">${isCorrect ? '✓ Correcte!' : '✗ Incorrecte'}</div>
+            <div class="feedback-title">${isCorrect ? 'Correcte' : 'Incorrecte'}</div>
             <div class="feedback-text">${currentQuestion.explanation}</div>
         `;
         
@@ -382,6 +385,4 @@ window.addEventListener('DOMContentLoaded', () => {
     examPrevBtn.addEventListener('click', goToPreviousQuestion);
     examNextBtn.addEventListener('click', goToNextQuestion);
     restartBtn.addEventListener('click', goToStart);
-    
-    console.log('Event listeners configurats correctament! ✓');
 });

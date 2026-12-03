@@ -14,32 +14,47 @@
     </script>
 </head>
 <body>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Canvia entre tema clar i fosc" title="Tema clar / fosc"></button>
     <div class="container">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Canvia entre tema clar i fosc">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span id="theme-label">Mode fosc</span>
+        </button>
+
         <!-- Pantalla d'inici -->
         <div id="start-screen" class="screen active">
-            <div class="header">
+            <header class="masthead">
+                <p class="eyebrow">Tecnologia · 3r ESO</p>
                 <h1>Màquines simples, física en acció</h1>
-                <p class="subtitle">Màquines simples, energia, treball i potència</p>
-            </div>
-            
-            <div class="block-selector" id="block-selector"></div>
-            <div class="tag-filter" id="tag-filter"></div>
-            <p class="pool-info" id="pool-info"></p>
+                <p class="subtitle">Pràctica de màquines simples, energia, treball i potència.</p>
+            </header>
 
-            <div class="mode-selector">
-                <button class="mode-btn" id="practice-btn">
-                    <div class="mode-icon">🎯</div>
-                    <h2>Mode Pràctica</h2>
-                    <p>Una pregunta amb feedback immediat</p>
-                </button>
-                
-                <button class="mode-btn" id="exam-btn">
-                    <div class="mode-icon">📝</div>
-                    <h2>Mode Examen</h2>
-                    <p id="exam-desc">5 preguntes sense feedback fins al final</p>
-                </button>
-            </div>
+            <section class="step">
+                <h2 class="step-title"><span class="step-num">01</span>Bloc d'exercicis</h2>
+                <div class="block-selector" id="block-selector"></div>
+            </section>
+
+            <section class="step">
+                <h2 class="step-title"><span class="step-num">02</span>Etiquetes <span class="step-opt">opcional</span></h2>
+                <div class="tag-filter" id="tag-filter"></div>
+                <p class="pool-info" id="pool-info"></p>
+            </section>
+
+            <section class="step">
+                <h2 class="step-title"><span class="step-num">03</span>Mode</h2>
+                <div class="mode-selector">
+                    <button class="mode-btn" id="practice-btn">
+                        <h3>Pràctica</h3>
+                        <p>Una pregunta amb feedback immediat.</p>
+                        <span class="mode-go">Començar</span>
+                    </button>
+
+                    <button class="mode-btn" id="exam-btn">
+                        <h3>Examen</h3>
+                        <p id="exam-desc">5 preguntes sense feedback fins al final</p>
+                        <span class="mode-go">Començar</span>
+                    </button>
+                </div>
+            </section>
         </div>
 
         <!-- Pantalla de pregunta (Mode Pràctica) -->
@@ -47,16 +62,16 @@
             <div class="progress-bar">
                 <div class="progress-fill"></div>
             </div>
-            
+
             <div class="question-container">
-                <div class="question-number">Pregunta</div>
+                <div class="question-number">Pràctica</div>
                 <div class="tags" id="practice-tags"></div>
                 <h2 class="question-text" id="practice-question"></h2>
-                
+
                 <div class="options" id="practice-options"></div>
-                
+
                 <div class="feedback" id="practice-feedback"></div>
-                
+
                 <div class="button-group">
                     <button class="btn btn-secondary" id="practice-back">Tornar a l'inici</button>
                     <button class="btn btn-primary" id="practice-next" style="display: none;">Següent pregunta</button>
@@ -69,14 +84,14 @@
             <div class="progress-bar">
                 <div class="progress-fill" id="exam-progress"></div>
             </div>
-            
+
             <div class="question-container">
                 <div class="question-number" id="exam-question-number">Pregunta 1 de 5</div>
                 <div class="tags" id="exam-tags"></div>
                 <h2 class="question-text" id="exam-question"></h2>
-                
+
                 <div class="options" id="exam-options"></div>
-                
+
                 <div class="button-group">
                     <button class="btn btn-secondary" id="exam-prev" style="display: none;">Anterior</button>
                     <button class="btn btn-primary" id="exam-next">Següent</button>
@@ -88,12 +103,12 @@
         <div id="results-screen" class="screen">
             <div class="results-container">
                 <div class="results-header">
-                    <h1>Resultats</h1>
+                    <p class="eyebrow">Resultats</p>
                     <div class="score-display" id="score-display"></div>
                 </div>
-                
+
                 <div class="results-list" id="results-list"></div>
-                
+
                 <div class="button-group">
                     <button class="btn btn-primary" id="restart-btn">Tornar a l'inici</button>
                 </div>

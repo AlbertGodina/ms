@@ -131,7 +131,7 @@ const questionsEnergia = [
             "1 %"
         ],
         correct: 2,
-        tags: ["rendiment", "transferència d'energia"],
+        tags: ["rendiment", "transformacions d'energia"],
         explanation: "Rendiment = P útil / P total × 100 = 6 / 60 × 100 = 10 %. La resta (54 W) es perd en forma de calor."
     },
     {
@@ -143,7 +143,7 @@ const questionsEnergia = [
             "200 W"
         ],
         correct: 3,
-        tags: ["rendiment", "potència", "transferència d'energia"],
+        tags: ["rendiment", "potència", "transformacions d'energia"],
         explanation: "Potència útil = 800 × 0,75 = 600 W. Potència perduda = total − útil = 800 − 600 = 200 W."
     },
     {
@@ -203,7 +203,7 @@ const questionsEnergia = [
             "No, perquè l'energia es destrueix en funcionar"
         ],
         correct: 2,
-        tags: ["rendiment", "transferència d'energia", "conceptual"],
+        tags: ["rendiment", "transformacions d'energia", "conceptual"],
         explanation: "En tota màquina real una part de l'energia es transforma en calor (fregament, escalfament). L'energia no es destrueix, però no tota és útil, així que el rendiment sempre és inferior al 100 %."
     },
     {
@@ -217,5 +217,269 @@ const questionsEnergia = [
         correct: 0,
         tags: ["rendiment", "potència", "treball"],
         explanation: "Pes: 500 × 10 = 5000 N. Treball: 5000 × 6 = 30000 J. Potència útil: 30000 / 10 = 3000 W. Rendiment: 3000 / 4000 × 100 = 75 %."
+    },
+    // ============================================
+    // TRANSFORMACIONS ENERGÈTIQUES
+    // ============================================
+    {
+        question: "Quina transformació d'energia té lloc en un panell solar fotovoltaic?",
+        options: [
+            "Elèctrica a lumínica",
+            "Lumínica a elèctrica",
+            "Química a elèctrica",
+            "Tèrmica a mecànica"
+        ],
+        correct: 1,
+        tags: ["transformacions d'energia", "conceptual"],
+        explanation: "El panell solar rep llum (energia lumínica) i la transforma en energia elèctrica."
+    },
+    {
+        question: "Mentre es carrega la bateria d'un telèfon mòbil, l'energia elèctrica es transforma principalment en...",
+        options: [
+            "Energia lumínica",
+            "Energia química",
+            "Energia cinètica",
+            "Energia nuclear"
+        ],
+        correct: 1,
+        tags: ["transformacions d'energia", "conceptual"],
+        explanation: "En una bateria s'emmagatzema energia en forma química. Quan s'usa, aquesta energia química torna a transformar-se en elèctrica."
+    },
+    {
+        question: "Un ciclista frena fins a aturar-se. L'energia cinètica de la bicicleta es transforma sobretot en...",
+        options: [
+            "Energia elèctrica",
+            "Energia química",
+            "Energia tèrmica (calor)",
+            "Energia potencial"
+        ],
+        correct: 2,
+        tags: ["transformacions d'energia", "conceptual"],
+        explanation: "El fregament dels frens escalfa les peces: l'energia cinètica es converteix en calor."
+    },
+    {
+        question: "Quina d'aquestes cadenes representa una central hidroelèctrica?",
+        options: [
+            "Química, tèrmica, elèctrica",
+            "Lumínica, elèctrica, mecànica",
+            "Elèctrica, cinètica, potencial",
+            "Potencial de l'aigua, cinètica (turbina), elèctrica (alternador)"
+        ],
+        correct: 3,
+        tags: ["transformacions d'energia", "conceptual"],
+        explanation: "L'aigua embassada té energia potencial; en caure mou una turbina (cinètica) que fa girar un alternador, que produeix energia elèctrica."
+    },
+    {
+        question: "Una pilota cau des d'una taula. Mentre cau, la seva energia potencial es va transformant en...",
+        options: [
+            "Energia cinètica",
+            "Energia química",
+            "Energia elèctrica",
+            "Energia lumínica"
+        ],
+        correct: 0,
+        tags: ["transformacions d'energia", "conceptual"],
+        explanation: "En perdre altura, la pilota perd energia potencial i guanya velocitat, és a dir, energia cinètica."
+    },
+    {
+        question: "Quina afirmació sobre la conservació de l'energia és correcta?",
+        options: [
+            "L'energia es destrueix quan s'usa",
+            "L'energia es crea en els aparells elèctrics",
+            "L'energia no es crea ni es destrueix: només es transforma",
+            "Una part de l'energia desapareix sempre com a pèrdua"
+        ],
+        correct: 2,
+        tags: ["transformacions d'energia", "conceptual"],
+        explanation: "L'energia total es conserva. El que passa és que una part es transforma en una forma no aprofitable, normalment calor, i la considerem energia perduda."
+    },
+    {
+        question: "Una estufa elèctrica transforma l'energia elèctrica en energia tèrmica. Quin és, aproximadament, el seu rendiment com a aparell de calefacció?",
+        options: [
+            "Gairebé el 100 %",
+            "50 %",
+            "10 %",
+            "0 %"
+        ],
+        correct: 0,
+        tags: ["transformacions d'energia", "rendiment"],
+        explanation: "En una estufa el que volem és calor, i l'energia elèctrica es transforma pràcticament tota en calor útil. Per això el seu rendiment com a escalfador és molt alt."
+    },
+    // ============================================
+    // TREBALL (ampliació)
+    // ============================================
+    {
+        question: "Un jardiner empeny un carretó amb una força de 80 N al llarg de 12 m. Quin treball fa?",
+        options: [
+            "92 J",
+            "6,7 J",
+            "960 J",
+            "9600 J"
+        ],
+        correct: 2,
+        tags: ["treball"],
+        explanation: "W = F · d = 80 N × 12 m = 960 J."
+    },
+    {
+        question: "Per arrossegar una caixa 25 m hem fet un treball de 1500 J. Quina força hem aplicat?",
+        options: [
+            "60 N",
+            "37 500 N",
+            "0,017 N",
+            "1475 N"
+        ],
+        correct: 0,
+        tags: ["treball", "força"],
+        explanation: "F = W / d = 1500 J / 25 m = 60 N."
+    },
+    {
+        question: "Un treball de 2400 J s'ha fet aplicant una força de 120 N. Quina distància s'ha recorregut?",
+        options: [
+            "288 000 m",
+            "20 m",
+            "0,05 m",
+            "2280 m"
+        ],
+        correct: 1,
+        tags: ["treball", "distància"],
+        explanation: "d = W / F = 2400 J / 120 N = 20 m."
+    },
+    {
+        question: "Un operari puja una caixa de 25 kg a una taula d'1,6 m d'altura. Quin treball fa contra el pes? (g = 10 m/s²)",
+        options: [
+            "40 J",
+            "4000 J",
+            "25 J",
+            "400 J"
+        ],
+        correct: 3,
+        tags: ["treball", "pes"],
+        explanation: "El pes és 25 · 10 = 250 N. El treball és W = 250 N × 1,6 m = 400 J."
+    },
+    {
+        question: "Empenys una paret amb molta força, però la paret no es mou. Quin treball fas?",
+        options: [
+            "Zero, perquè no hi ha desplaçament",
+            "Molt gran, perquè fas molta força",
+            "Depèn del temps que empenyis",
+            "Igual a la força en joules"
+        ],
+        correct: 0,
+        tags: ["treball", "conceptual"],
+        explanation: "El treball és força per desplaçament. Si no hi ha desplaçament (d = 0), el treball és zero, per molta força que es faci."
+    },
+    // ============================================
+    // POTÈNCIA (ampliació)
+    // ============================================
+    {
+        question: "Un motor fa un treball de 9000 J en 30 s. Quina és la seva potència?",
+        options: [
+            "270 000 W",
+            "9030 W",
+            "0,0033 W",
+            "300 W"
+        ],
+        correct: 3,
+        tags: ["potència"],
+        explanation: "P = W / t = 9000 J / 30 s = 300 W."
+    },
+    {
+        question: "Un assecador de cabells té una potència de 1800 W. Quants quilowatts (kW) són?",
+        options: [
+            "18 kW",
+            "1,8 kW",
+            "0,18 kW",
+            "1800 kW"
+        ],
+        correct: 1,
+        tags: ["potència", "unitats"],
+        explanation: "1 kW són 1000 W, per tant 1800 W = 1800 / 1000 = 1,8 kW."
+    },
+    {
+        question: "Un motor de 400 W funciona durant 5 minuts. Quin treball realitza?",
+        options: [
+            "2000 J",
+            "1200 J",
+            "120 000 J",
+            "80 J"
+        ],
+        correct: 2,
+        tags: ["potència", "treball", "temps"],
+        explanation: "Primer passem el temps a segons: 5 min = 300 s. De P = W / t, W = P · t = 400 W × 300 s = 120 000 J."
+    },
+    {
+        question: "Una persona de 60 kg puja unes escales fins a 4 m d'altura en 8 s. Quina és la seva potència? (g = 10 m/s²)",
+        options: [
+            "75 W",
+            "4800 W",
+            "300 W",
+            "2400 W"
+        ],
+        correct: 2,
+        tags: ["potència", "treball", "pes"],
+        explanation: "Pes: 60 · 10 = 600 N. Treball: 600 · 4 = 2400 J. Potència: 2400 / 8 = 300 W."
+    },
+    {
+        question: "Un cotxe té un motor de 90 CV. Quants watts són? (1 CV = 736 W)",
+        options: [
+            "6624 W",
+            "66 240 W",
+            "0,12 W",
+            "90 736 W"
+        ],
+        correct: 1,
+        tags: ["potència", "unitats"],
+        explanation: "Multipliquem pels watts de cada CV: 90 × 736 = 66 240 W."
+    },
+    // ============================================
+    // RENDIMENT (ampliació)
+    // ============================================
+    {
+        question: "Un motor absorbeix 500 W i desenvolupa una potència útil de 400 W. Quin és el seu rendiment?",
+        options: [
+            "125 %",
+            "20 %",
+            "80 %",
+            "100 %"
+        ],
+        correct: 2,
+        tags: ["rendiment", "potència"],
+        explanation: "η = P útil / P total × 100 = 400 / 500 × 100 = 80 %."
+    },
+    {
+        question: "Un motor de 3 kW té un rendiment del 60 %. Quina potència útil desenvolupa?",
+        options: [
+            "5000 W",
+            "1200 W",
+            "180 W",
+            "1800 W"
+        ],
+        correct: 3,
+        tags: ["rendiment", "potència", "unitats"],
+        explanation: "3 kW = 3000 W. P útil = 3000 × 0,60 = 1800 W."
+    },
+    {
+        question: "Una bombeta LED té un rendiment més alt que una incandescent. Què vol dir això?",
+        options: [
+            "Gasta menys energia elèctrica per donar la mateixa llum",
+            "Dona menys llum",
+            "Té més potència",
+            "No s'escalfa mai"
+        ],
+        correct: 0,
+        tags: ["rendiment", "transformacions d'energia", "conceptual"],
+        explanation: "Un rendiment més alt vol dir que s'aprofita una part més gran de l'energia que rep. La LED transforma més energia elèctrica en llum i menys en calor."
+    },
+    {
+        question: "Un muntacàrregues puja una càrrega de 150 kg fins a 8 m en 10 s. El seu motor absorbeix 2000 W. Quin és el rendiment? (g = 10 m/s²)",
+        options: [
+            "75 %",
+            "60 %",
+            "6 %",
+            "166 %"
+        ],
+        correct: 1,
+        tags: ["rendiment", "potència", "treball"],
+        explanation: "Pes: 1500 N. Treball útil: 1500 · 8 = 12 000 J. Potència útil: 12 000 / 10 = 1200 W. Rendiment: 1200 / 2000 × 100 = 60 %."
     }
 ];

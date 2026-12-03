@@ -1,4 +1,4 @@
-# 📖 Guia pas a pas: Com pujar el projecte a GitHub
+# Guia pas a pas: Com pujar el projecte a GitHub
 
 ## Pas 1: Crear un compte de GitHub (si no en tens)
 
@@ -73,9 +73,9 @@ git push -u origin main
 
 1. Clica l'enllaç que apareix a GitHub Pages
 2. Si no funciona immediatament, espera uns minuts més i torna-ho a provar
-3. **Ja està!** La teva aplicació està en línia! 🎉
+3. **Ja està!** La teva aplicació està en línia! 
 
-## 🔄 Com actualitzar l'aplicació després
+## Com actualitzar l'aplicació després
 
 ### Opció A: Des de la interfície web
 
@@ -101,14 +101,14 @@ git commit -m "Afegides 5 preguntes noves sobre energia"
 git push
 ```
 
-## 📝 Consells útils
+## Consells útils
 
 - **Fes commits freqüents**: Cada vegada que facis un canvi important, fes un commit
 - **Escriu missatges clars**: Explica què has canviat en cada commit
 - **Prova localment primer**: Obre `index.html` al navegador abans de pujar canvis
 - **Comparteix l'enllaç**: Dóna l'enllaç de GitHub Pages als teus alumnes
 
-## ❓ Problemes comuns
+## Problemes comuns
 
 ### La pàgina no es mostra
 - Espera 5-10 minuts després d'activar GitHub Pages
@@ -125,7 +125,7 @@ git push
 - Assegura't que el repositori és teu
 - Prova amb un navegador diferent
 
-## 🎓 Vols aprendre més sobre Git?
+## Vols aprendre més sobre Git?
 
 - [Tutorial oficial de GitHub](https://docs.github.com/en/get-started)
 - [Git - la guia senzilla](https://rogerdudler.github.io/git-guide/index.ca.html)

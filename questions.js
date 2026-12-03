@@ -6,16 +6,14 @@ const BLOCS = {
     maquines: {
         nom: "Màquines simples",
         descripcio: "Palanques, plans inclinats i politges",
-        icona: "⚙️",
         preguntes: questionsMaquines,
         temes: ["palanca", "pla inclinat", "politja"]
     },
     energia: {
         nom: "Treball, potència i rendiment",
-        descripcio: "Energia, treball, potència i rendiment",
-        icona: "⚡",
+        descripcio: "Transformacions d'energia, treball, potència i rendiment",
         preguntes: questionsEnergia,
-        temes: ["treball", "potència", "rendiment"]
+        temes: ["transformacions d'energia", "treball", "potència", "rendiment"]
     }
 };
 
