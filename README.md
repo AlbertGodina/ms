@@ -69,21 +69,6 @@ Els temes de cada bloc es defineixen a `BLOCS` (`questions.js`); qualsevol altra
 
 Al fitxer `script.js`, a `startExamMode`, canvia el 5 de `getRandomQuestions(5, getPool())` pel número que vulguis (i el text del botó a `updatePoolInfo`).
 
-## Característiques
-
-- Disseny minimalista i modern
-- Totalment responsiu (funciona en mòbils i tauletes)
-- Preguntes amb escenaris realistes
-- Explicacions detallades
-- Sense necessitat d'instal·lar res
-- Funciona sense connexió a internet (després de la primera càrrega)
-
-## Compatibilitat
-
-- Chrome, Firefox, Safari, Edge (versions recents)
-- Dispositius mòbils i tauletes
-- No requereix JavaScript extern ni llibreries
-
 ## Per a professors
 
 Aquest material és ideal per:
@@ -104,6 +89,3 @@ Si vols afegir més preguntes o millorar l'aplicació:
 2. Crea les teves modificacions
 3. Envia un pull request
 
----
-
-Creat amb per a l'educació en tecnologia i física
