@@ -16,6 +16,7 @@ for (const [key, block] of Object.entries(blocks)) {
     for (const [i,q] of block.preguntes.entries()) {
         const name = key + ' #' + (i+1);
         assert.equal(typeof q.question,'string',name);
+        assert(['basic','mitja','avancat'].includes(q.nivell),name+' nivell');
         assert.equal(q.options.length,4,name);
         assert.equal(new Set(q.options.map(x=>x.trim().toLowerCase())).size,4,name);
         assert(Number.isInteger(q.correct) && q.correct>=0 && q.correct<4,name);

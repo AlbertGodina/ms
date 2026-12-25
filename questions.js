@@ -32,3 +32,5 @@ function getRandomQuestions(count, pool) {
     const shuffled = shuffleArray(pool);
     return shuffled.slice(0, count);
 }
+
+const NIVELLS = { basic: "Bàsic", mitja: "Intermedi", avancat: "Avançat" };

@@ -43,6 +43,9 @@ window.addEventListener('DOMContentLoaded', () => {
     // Bloc d'exercicis i etiquetes (tags) seleccionades
     let activeBlock = 'maquines';
     let selectedTags = new Set();
+    let selectedLevel = 'tots';
+    let practiceDeck = [];
+    let hintIndex = 0;
     const topicPages = {
         "transformacions d'energia": 'energia', treball: 'treball',
         'potència': 'potencia', rendiment: 'rendiment', palanca: 'palanca',
@@ -57,6 +60,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     const topic = params.get('tema');
     if (BLOCS[activeBlock].temes.includes(topic)) selectedTags.add(topic);
+    if (Object.prototype.hasOwnProperty.call(NIVELLS, params.get('nivell'))) selectedLevel = params.get('nivell');
 
     function modelNote(q) {
         const tags = q.tags;
@@ -98,7 +102,8 @@ window.addEventListener('DOMContentLoaded', () => {
         const selTipus = tipus.filter(t => selectedTags.has(t));
         return bloc.preguntes.filter(q =>
             (selTemes.length === 0 || q.tags.some(t => selTemes.includes(t))) &&
-            (selTipus.length === 0 || q.tags.some(t => selTipus.includes(t)))
+            (selTipus.length === 0 || q.tags.some(t => selTipus.includes(t))) &&
+            (selectedLevel === 'tots' || q.nivell === selectedLevel)
         );
     }
 
@@ -157,12 +162,49 @@ window.addEventListener('DOMContentLoaded', () => {
         addGroup('Tipus de càlcul', tipus);
     }
 
+    function renderLevelFilter() {
+        const container = document.getElementById('level-filter');
+        container.innerHTML = '';
+        for (const [key,label] of Object.entries({tots:'Tots', ...NIVELLS})) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'chip' + (key === selectedLevel ? ' active' : '');
+            chip.textContent = label;
+            chip.setAttribute('aria-pressed', String(key === selectedLevel));
+            chip.addEventListener('click', () => { selectedLevel = key; renderLevelFilter(); updatePoolInfo(); });
+            container.appendChild(chip);
+        }
+    }
+
+    function getHints(q) {
+        const t = q.tags;
+        const conceptual = t.includes('conceptual') || t.includes('grau');
+        if (conceptual && t.includes('palanca')) return ["Identifica el suport, la força aplicada i la resistència.", "El grau es defineix per l'element que queda entre els altres dos; pensa què canvia amb cada tipus."];
+        if (conceptual && t.includes('politja')) return ["Distingeix si la roda puja amb la càrrega o queda fixa.", "En el model ideal, compta els trams de corda que sostenen el conjunt mòbil."];
+        if (conceptual && t.includes('pla inclinat')) return ["Compara l'altura amb la longitud al llarg del pendent.", "Una rampa ideal pot reduir la força a canvi d'un desplaçament més gran; el treball útil es conserva."];
+        if (t.includes("transformacions d'energia") && !t.includes('rendiment')) return ["Identifica la forma d'energia inicial.", "Pensa quin canvi produeix el sistema i quina energia es transfereix a l'entorn."];
+        if (t.includes('palanca')) return ["Marca els braços des del punt de suport. Si tens kg, converteix massa en pes.", "En equilibri, F · dF = R · dR; AM = R/F = dF/dR. Aïlla la incògnita."];
+        if (t.includes('pla inclinat')) return ["Distingeix entre el desnivell vertical i la longitud sobre el pendent.", "Model ideal: F·L = R·h; AM = L/h. Treball útil = R·h."];
+        if (t.includes('politja')) return ["Identifica els trams sustentadors, no només el nombre de politges.", "F = R/k; s = k·h, on k és el nombre de trams sustentadors."];
+        if (t.includes('rendiment')) return ["Identifica l'energia o potència d'entrada i la útil.", "η = E útil/E entrada · 100 (o potències del mateix període). Aïlla la incògnita."];
+        if (t.includes('potència')) return ["Expressa el temps en segons i la potència en watts.", "P = W/t. Si cal, calcula primer el treball mecànic."];
+        return ["Identifica la força, el desplaçament i el seu sentit.", "Per a una força constant paral·lela al moviment W = F·d. Si eleves una massa, W útil = m·g·h."];
+    }
+    function resetHints() {
+        hintIndex = 0;
+        document.getElementById('practice-hint-list').replaceChildren();
+        const button = document.getElementById('practice-hint');
+        button.disabled = false;
+        button.textContent = 'Mostra una pista';
+    }
+
     function updatePoolInfo() {
         const pool = getPool();
+        practiceDeck = [];
         const info = document.getElementById('pool-info');
-        info.textContent = selectedTags.size === 0
+        info.textContent = selectedTags.size === 0 && selectedLevel === 'tots'
             ? `Sortiran preguntes de tot el bloc (${pool.length}). Tria etiquetes per centrar-te en un tema.`
-            : `${pool.length} preguntes amb les etiquetes triades.`;
+            : `${pool.length} preguntes amb els filtres triats.`;
         const nExam = Math.min(5, pool.length);
         document.getElementById('exam-desc').textContent = `${nExam} preguntes amb retroacció al final`;
         practiceBtnStart.disabled = pool.length === 0;
@@ -172,6 +214,7 @@ window.addEventListener('DOMContentLoaded', () => {
     function renderStartOptions(redrawBlocks = true) {
         if (redrawBlocks) renderBlockSelector();
         renderTagFilter();
+        renderLevelFilter();
         updatePoolInfo();
     }
 
@@ -209,10 +252,17 @@ window.addEventListener('DOMContentLoaded', () => {
 
     function loadNextPracticeQuestion() {
         // Obtenir una pregunta aleatòria
-        currentQuestion = getRandomQuestions(1, getPool())[0];
+        if (!practiceDeck.length) {
+            practiceDeck = shuffleArray(getPool());
+            if (practiceDeck.length > 1 && practiceDeck[practiceDeck.length-1] === currentQuestion) {
+                [practiceDeck[0], practiceDeck[practiceDeck.length-1]] = [practiceDeck[practiceDeck.length-1], practiceDeck[0]];
+            }
+        }
+        currentQuestion = practiceDeck.pop();
+        resetHints();
         document.getElementById('practice-model').textContent = modelNote(currentQuestion);
         renderTheoryLink(document.getElementById('practice-theory'), currentQuestion);
-        renderTags('practice-tags', currentQuestion.tags);
+        renderTags('practice-tags', [...currentQuestion.tags, NIVELLS[currentQuestion.nivell]]);
         
         // Actualitzar la pregunta
         document.getElementById('practice-question').textContent = currentQuestion.question;
@@ -241,7 +291,7 @@ window.addEventListener('DOMContentLoaded', () => {
         // Actualitzar número de pregunta
         document.getElementById('exam-question-number').textContent = 
             `Pregunta ${currentQuestionIndex + 1} de ${examQuestions.length}`;
-        renderTags('exam-tags', question.tags);
+        renderTags('exam-tags', [...question.tags, NIVELLS[question.nivell]]);
         document.getElementById('exam-model').textContent = modelNote(question);
         
         // Actualitzar pregunta
@@ -302,6 +352,7 @@ window.addEventListener('DOMContentLoaded', () => {
     function handlePracticeAnswer(selectedIndex) {
         const optionsContainer = document.getElementById('practice-options');
         const options = optionsContainer.querySelectorAll('.option');
+        document.getElementById('practice-hint').disabled = true;
         
         // Deshabilitar totes les opcions
         options.forEach(opt => { opt.classList.add('disabled'); opt.disabled = true; });
@@ -424,6 +475,17 @@ window.addEventListener('DOMContentLoaded', () => {
     
     // Event Listeners - afegir després de definir les funcions
     renderStartOptions();
+    document.getElementById('practice-hint').addEventListener('click', () => {
+        if (!currentQuestion || currentMode !== 'practice') return;
+        const hints = getHints(currentQuestion);
+        if (hintIndex >= hints.length) return;
+        const item = document.createElement('li');
+        item.textContent = hints[hintIndex++];
+        document.getElementById('practice-hint-list').appendChild(item);
+        const b = document.getElementById('practice-hint');
+        b.disabled = hintIndex === hints.length;
+        b.textContent = b.disabled ? 'Has vist totes les pistes' : 'Pista següent';
+    });
     practiceBtnStart.addEventListener('click', startPracticeMode);
     examBtnStart.addEventListener('click', startExamMode);
     practiceBackBtn.addEventListener('click', goToStart);

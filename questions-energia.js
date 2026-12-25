@@ -4,6 +4,7 @@
 const questionsEnergia = [
     {
         question: "Empenys un carretó de la compra amb una força constant de 40 N en la direcció del moviment durant 25 metres. Quin treball has fet?",
+        nivell: "basic",
         options: [
             "65 J",
             "1000 J",
@@ -16,6 +17,7 @@ const questionsEnergia = [
     },
     {
         question: "En aixecar verticalment una caixa 1,2 m has fet un treball de 180 J amb una força constant cap amunt. Quina força has aplicat?",
+        nivell: "mitja",
         options: [
             "150 N",
             "216 N",
@@ -28,6 +30,7 @@ const questionsEnergia = [
     },
     {
         question: "Per arrossegar un sac de sorra has fet un treball de 600 J aplicant una força constant de 30 N en la direcció del moviment. Quina distància has recorregut?",
+        nivell: "mitja",
         options: [
             "18000 m",
             "0,05 m",
@@ -40,6 +43,7 @@ const questionsEnergia = [
     },
     {
         question: "Puges una motxilla de 8 kg per l'escala de l'institut: 3 plantes de 3 m cadascuna. Quin treball has fet contra el pes de la motxilla? (g = 10 m/s²)",
+        nivell: "avancat",
         options: [
             "72 J",
             "240 J",
@@ -52,6 +56,7 @@ const questionsEnergia = [
     },
     {
         question: "Un motor de grua aixeca un palet amb una força vertical constant de 3000 N fins a 4 m d'altura en 6 s. Quina potència mecànica mitjana desenvolupa?",
+        nivell: "avancat",
         options: [
             "500 W",
             "2000 W",
@@ -64,6 +69,7 @@ const questionsEnergia = [
     },
     {
         question: "Quant de temps triga un motor de 500 W a fer un treball de 15000 J?",
+        nivell: "mitja",
         options: [
             "15 s",
             "7 500 000 s",
@@ -76,6 +82,7 @@ const questionsEnergia = [
     },
     {
         question: "La moto d'un amic té un motor de 36800 W. Quants cavalls de vapor (CV) són? (1 CV = 736 W)",
+        nivell: "mitja",
         options: [
             "27 084 800 CV",
             "36,8 CV",
@@ -88,6 +95,7 @@ const questionsEnergia = [
     },
     {
         question: "El forn de casa té una potència de 2 kW. Quants watts són?",
+        nivell: "basic",
         options: [
             "2 W",
             "20 W",
@@ -100,6 +108,7 @@ const questionsEnergia = [
     },
     {
         question: "Un motor elèctric absorbeix una potència de 2 kW i té un rendiment del 85 %. Quina potència útil desenvolupa?",
+        nivell: "mitja",
         options: [
             "340 W",
             "2353 W",
@@ -112,6 +121,7 @@ const questionsEnergia = [
     },
     {
         question: "Una cinta transportadora aplica una força de 800 N en la direcció del moviment per desplaçar caixes 20 m en 8 s. El motor absorbeix 2200 W. Quin és el rendiment del conjunt motor-cinta?",
+        nivell: "avancat",
         options: [
             "72,7 %",
             "90,9 %",
@@ -124,6 +134,7 @@ const questionsEnergia = [
     },
     {
         question: "Una bombeta incandescent absorbeix una potència elèctrica de 60 W i emet 6 W en forma de llum útil. Quin és el seu rendiment?",
+        nivell: "basic",
         options: [
             "90 %",
             "54 %",
@@ -136,6 +147,7 @@ const questionsEnergia = [
     },
     {
         question: "Un motor absorbeix 800 W i té un rendiment del 75 %. Quina potència es perd (principalment en forma de calor)?",
+        nivell: "mitja",
         options: [
             "600 W",
             "1067 W",
@@ -148,6 +160,7 @@ const questionsEnergia = [
     },
     {
         question: "Un ascensor i la seva càrrega tenen una massa total de 900 kg i pugen 18 m en 24 s a velocitat constant. Sense considerar contrapesos ni altres efectes, quina potència útil cal per elevar-los? (g = 10 m/s²)",
+        nivell: "avancat",
         options: [
             "675 W",
             "6750 W",
@@ -160,6 +173,7 @@ const questionsEnergia = [
     },
     {
         question: "El motor d'un ascensor absorbeix 8000 W i desenvolupa una potència útil de 6750 W. Quin és el seu rendiment?",
+        nivell: "mitja",
         options: [
             "27,1 %",
             "67,5 %",
@@ -172,6 +186,7 @@ const questionsEnergia = [
     },
     {
         question: "Una grua i un operari eleven la mateixa càrrega a la mateixa altura; la grua tarda 10 s i l'operari una hora. Què és cert respecte del treball útil contra el pes?",
+        nivell: "mitja",
         options: [
             "La grua fa més treball que l'obrer",
             "L'obrer té més potència que la grua",
@@ -184,6 +199,7 @@ const questionsEnergia = [
     },
     {
         question: "En un taller una màquina elevadora puja un cotxe de 1200 kg fins a 180 cm d'altura en 20 s. Quina potència desenvolupa? (g = 10 m/s²)",
+        nivell: "avancat",
         options: [
             "108 W",
             "10800 W",
@@ -196,6 +212,7 @@ const questionsEnergia = [
     },
     {
         question: "Per què el rendiment mecànic d'una màquina real amb fregament és inferior al 100 %?",
+        nivell: "basic",
         options: [
             "Perquè el treball útil és més gran que el consumit",
             "Perquè el fregament crea energia",
@@ -208,6 +225,7 @@ const questionsEnergia = [
     },
     {
         question: "Una bomba hidràulica puja 500 kg d'aigua a un dipòsit situat a 6 m d'altura en 10 s. Si el seu motor absorbeix 4000 W, quin és el rendiment? (g = 10 m/s²)",
+        nivell: "avancat",
         options: [
             "75 %",
             "30 %",
@@ -223,6 +241,7 @@ const questionsEnergia = [
     // ============================================
     {
         question: "Quina transformació d'energia té lloc en un panell solar fotovoltaic?",
+        nivell: "basic",
         options: [
             "Elèctrica a lumínica",
             "Lumínica a elèctrica",
@@ -235,6 +254,7 @@ const questionsEnergia = [
     },
     {
         question: "Mentre es carrega la bateria d'un telèfon mòbil, l'energia elèctrica es transforma principalment en...",
+        nivell: "basic",
         options: [
             "Energia lumínica",
             "Energia química",
@@ -247,6 +267,7 @@ const questionsEnergia = [
     },
     {
         question: "Un ciclista frena fins a aturar-se. L'energia cinètica de la bicicleta es transforma sobretot en...",
+        nivell: "basic",
         options: [
             "Energia elèctrica",
             "Energia química",
@@ -259,6 +280,7 @@ const questionsEnergia = [
     },
     {
         question: "Quina d'aquestes cadenes representa una central hidroelèctrica?",
+        nivell: "basic",
         options: [
             "Química → tèrmica → elèctrica",
             "Radiant → elèctrica → mecànica",
@@ -271,6 +293,7 @@ const questionsEnergia = [
     },
     {
         question: "Una pilota cau des d'una taula. Mentre cau, la seva energia potencial es va transformant en...",
+        nivell: "basic",
         options: [
             "Energia cinètica",
             "Energia química",
@@ -283,6 +306,7 @@ const questionsEnergia = [
     },
     {
         question: "Quina afirmació sobre la conservació de l'energia és correcta?",
+        nivell: "basic",
         options: [
             "L'energia es destrueix quan s'usa",
             "L'energia es crea en els aparells elèctrics",
@@ -295,6 +319,7 @@ const questionsEnergia = [
     },
     {
         question: "Una estufa elèctrica resistiva transforma energia elèctrica en energia tèrmica dins d'una habitació. Quin és, aproximadament, el seu rendiment respecte a l'energia elèctrica que rep?",
+        nivell: "basic",
         options: [
             "Gairebé el 100 %",
             "50 %",
@@ -310,6 +335,7 @@ const questionsEnergia = [
     // ============================================
     {
         question: "Un jardiner empeny un carretó amb una força constant de 80 N en la direcció del moviment al llarg de 12 m. Quin treball fa?",
+        nivell: "basic",
         options: [
             "92 J",
             "6,7 J",
@@ -322,6 +348,7 @@ const questionsEnergia = [
     },
     {
         question: "Per arrossegar una caixa 25 m hem fet un treball de 1500 J. Hem aplicat una força constant paral·lela al moviment. Quina força hem aplicat?",
+        nivell: "mitja",
         options: [
             "60 N",
             "37 500 N",
@@ -334,6 +361,7 @@ const questionsEnergia = [
     },
     {
         question: "Un treball de 2400 J s'ha fet aplicant una força constant de 120 N en la direcció del desplaçament. Quina distància s'ha recorregut?",
+        nivell: "mitja",
         options: [
             "288 000 m",
             "20 m",
@@ -346,6 +374,7 @@ const questionsEnergia = [
     },
     {
         question: "Un operari puja una caixa de 25 kg a una taula d'1,6 m d'altura. Quin treball fa contra el pes? (g = 10 m/s²)",
+        nivell: "mitja",
         options: [
             "40 J",
             "4000 J",
@@ -358,6 +387,7 @@ const questionsEnergia = [
     },
     {
         question: "Empenys una paret amb molta força, però no es mou. Quin treball mecànic fas sobre la paret?",
+        nivell: "basic",
         options: [
             "Zero, perquè no hi ha desplaçament",
             "Molt gran, perquè fas molta força",
@@ -373,6 +403,7 @@ const questionsEnergia = [
     // ============================================
     {
         question: "Un motor fa un treball de 9000 J en 30 s. Quina és la seva potència?",
+        nivell: "basic",
         options: [
             "270 000 W",
             "9030 W",
@@ -385,6 +416,7 @@ const questionsEnergia = [
     },
     {
         question: "Un assecador de cabells té una potència de 1800 W. Quants quilowatts (kW) són?",
+        nivell: "mitja",
         options: [
             "18 kW",
             "1,8 kW",
@@ -397,6 +429,7 @@ const questionsEnergia = [
     },
     {
         question: "Un motor desenvolupa una potència mecànica constant de 400 W durant 5 minuts. Quin treball realitza?",
+        nivell: "mitja",
         options: [
             "2000 J",
             "1200 J",
@@ -409,6 +442,7 @@ const questionsEnergia = [
     },
     {
         question: "Una persona de massa 60 kg puja unes escales fins a 4 m d'altura en 8 s. Quina és la potència útil mitjana respecte a l'augment d'energia potencial gravitatòria? (g = 10 m/s²)",
+        nivell: "avancat",
         options: [
             "75 W",
             "4800 W",
@@ -421,6 +455,7 @@ const questionsEnergia = [
     },
     {
         question: "Un cotxe té un motor de 90 CV. Quants watts són? (1 CV = 736 W)",
+        nivell: "mitja",
         options: [
             "6624 W",
             "66 240 W",
@@ -436,6 +471,7 @@ const questionsEnergia = [
     // ============================================
     {
         question: "Un motor absorbeix 500 W i desenvolupa una potència útil de 400 W. Quin és el seu rendiment?",
+        nivell: "basic",
         options: [
             "125 %",
             "20 %",
@@ -448,6 +484,7 @@ const questionsEnergia = [
     },
     {
         question: "Un motor de 3 kW té un rendiment del 60 %. Quina potència útil desenvolupa?",
+        nivell: "mitja",
         options: [
             "5000 W",
             "1200 W",
@@ -460,6 +497,7 @@ const questionsEnergia = [
     },
     {
         question: "Una bombeta LED té un rendiment més alt que una incandescent. Què vol dir això?",
+        nivell: "basic",
         options: [
             "Gasta menys energia elèctrica per donar la mateixa llum",
             "Dona menys llum",
@@ -472,6 +510,7 @@ const questionsEnergia = [
     },
     {
         question: "Un muntacàrregues puja una càrrega de 150 kg fins a 8 m en 10 s. El seu motor absorbeix 2000 W. Quin és el rendiment? (g = 10 m/s²)",
+        nivell: "avancat",
         options: [
             "75 %",
             "60 %",

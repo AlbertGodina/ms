@@ -6,6 +6,8 @@
     <title>Pràctica · Física en acció</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="learning.css">
+    <link rel="stylesheet" href="activities.css">
+    <script defer src="offline.js"></script>
     <script>
         // Aplica el tema desat abans de pintar la pàgina (evita parpelleig)
         try {
@@ -16,7 +18,7 @@
 </head>
 <body class="quiz-page">
     <div class="container">
-        <nav class="quiz-nav" aria-label="Navegació"><a href="index.html">← Tots els temes</a><span>Pràctica i autoavaluació</span></nav>
+        <nav class="quiz-nav" aria-label="Navegació"><a href="index.html">← Tots els temes</a><a href="generatius.html">Problemes generatius</a><a href="laboratori.html">Laboratori</a></nav>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Canvia entre tema clar i fosc">
             <span class="theme-dot" aria-hidden="true"></span>
             <span id="theme-label">Mode fosc</span>
@@ -42,7 +44,7 @@
             </section>
 
             <section class="step">
-                <h2 class="step-title"><span class="step-num">03</span>Mode</h2>
+                <h2 class="step-title"><span class="step-num">03</span>Nivell</h2><div class="level-filter" id="level-filter"></div></section><section class="step"><h2 class="step-title"><span class="step-num">04</span>Mode</h2>
                 <div class="mode-selector">
                     <button class="mode-btn" id="practice-btn">
                         <h3>Pràctica</h3>
@@ -71,7 +73,7 @@
                 <p class="model-note" id="practice-model"></p>
                 <h2 class="question-text" id="practice-question" tabindex="-1"></h2>
 
-                <div class="options" id="practice-options"></div>
+                <div class="options" id="practice-options"></div><div class="hint-area"><button class="btn" type="button" id="practice-hint">Mostra una pista</button><ol class="hint-list" id="practice-hint-list" aria-live="polite"></ol></div>
 
                 <div class="feedback" id="practice-feedback" role="status" aria-live="polite"></div>
 
@@ -119,7 +121,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    <p class="quiz-offline"><a href="offline.html">Treballa sense connexió</a></p></div>
 
     <script src="questions-maquines.js"></script>
     <script src="questions-energia.js"></script>

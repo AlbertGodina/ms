@@ -33,6 +33,6 @@ for p, page in pages.items():
             q=parse_qs(u.query)
             assert q['bloc'][0] in ('energia','maquines')
             topics.add(q['tema'][0])
-assert len(pages)==9
+assert len(pages)==12
 assert topics=={"transformacions d'energia","treball","potència","rendiment","palanca","pla inclinat","politja"}
 print(f"OK: {len(pages)} pàgines; tots els enllaços i els set filtres temàtics vàlids.")

@@ -67,12 +67,18 @@ function runFlow(search, expectedTopic, expectedBlock) {
     assert.equal(get('practice-options').children.length,4);
     assert.equal(get('practice-options').children[0].tagName,'button');
     assert.equal(get('practice-theory').children.length,1);
+    get('practice-hint').click();
+    assert.equal(get('practice-hint-list').children.length,1);
+    get('practice-hint').click();
+    assert.equal(get('practice-hint-list').children.length,2);
+    assert(get('practice-hint').disabled);
     get('practice-options').children[0].click();
     assert(get('practice-options').children.every(e=>e.disabled));
     assert.equal(get('practice-next').style.display,'block');
     get('practice-next').click();
     assert.equal(get('practice-options').children.length,4);
     get('practice-back').click();
+    assert.equal(get('level-filter').children.length,4);
     get('exam-btn').click();
     assert(get('exam-screen').classList.contains('active'));
     const count=Number(get('exam-question-number').textContent.split(' de ')[1]);

@@ -1,0 +1,67 @@
+
+/* Activitats complementàries i ús sense connexió. Comparteixen els colors de la web. */
+.activity-header {padding:2.5rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.activity-header h1 {font-family:var(--serif);font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;font-weight:500;letter-spacing:-.025em}
+.activity-card {background:var(--surface);border:1px solid var(--line);padding:clamp(1rem,3vw,1.7rem);border-radius:5px;margin:1.1rem 0 1.7rem}
+.activity-selects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
+.activity-selects label,.answer-field label,.lab-select {display:block;font-weight:600;font-size:.92rem}
+.activity-card select,.activity-card input[type=text] {display:block;width:100%;margin-top:.35rem;padding:.65rem .7rem;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+.activity-card input:focus-visible,.activity-card select:focus-visible,.activity-card button:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.activity-meta {color:var(--muted);font-size:.87rem;margin:.5rem 0}
+.exercise-prompt {font-family:var(--serif);font-weight:500;font-size:clamp(1.25rem,3.2vw,1.7rem);line-height:1.4;margin:.8rem 0}
+.answer-field {margin:1rem 0}
+.answer-input-row {display:flex;align-items:center;gap:.7rem;max-width:38rem}
+.answer-input-row input,.answer-input-row select {flex:1}
+.input-unit {color:var(--muted);min-width:2rem;font-weight:600}
+.field-feedback {display:block;min-height:1.2em;margin-top:.25rem;font-size:.85rem}
+.good {color:var(--ok)!important}
+.error {color:var(--err)!important}
+.activity-actions {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:.9rem 0}
+.activity-actions .btn {margin:0}
+.activity-actions a {font-size:.9rem}
+.activity-status:empty,.hint-list:empty {display:none}
+.activity-status {font-weight:600;margin:.8rem 0}
+.hint-list {padding:0 0 0 1.5rem;margin:.75rem 0 1.2rem;color:var(--muted)}
+.hint-list li {margin:.3rem 0}
+.hint-area {margin:.7rem 0 1rem}
+.level-filter {display:flex;flex-wrap:wrap;gap:.45rem}
+.solution-box {background:var(--accent-soft);padding:1rem;border-radius:4px;margin:1rem 0}
+.solution-box h3,.lab-investigate h2 {font:500 1.3rem var(--serif);margin-bottom:.55rem}
+.solution-box ol,.lab-investigate ol {padding-left:1.5rem}
+.solution-box li,.lab-investigate li {margin:.35rem 0}
+.lab-select {max-width:30rem}
+.lab-description {color:var(--muted);margin:1rem 0}
+.lab-layout {display:grid;grid-template-columns:minmax(155px,1fr) minmax(0,2fr);gap:1rem;align-items:center;margin:1.4rem 0}
+.lab-controls {display:grid;gap:1rem}
+.lab-control-label {display:flex;align-items:baseline;justify-content:space-between;gap:.35rem;font-size:.86rem}
+.lab-control-label output {color:var(--accent);font-weight:700;white-space:nowrap}
+.lab-control input[type=range] {display:block;width:100%;accent-color:var(--accent);min-height:26px;margin-top:.25rem}
+.lab-figure {border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:.5rem;margin:0;min-width:0}
+.lab-figure canvas {display:block;width:100%;height:auto;max-width:100%}
+.lab-formula {font-size:.85rem;color:var(--muted);font-weight:600;text-align:center;padding:.5rem;overflow-wrap:anywhere}
+.lab-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.5rem;margin:1rem 0}
+.lab-result {background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:.6rem .7rem}
+.lab-result span {display:block;color:var(--muted);font-size:.78rem}
+.lab-result strong {display:block;color:var(--accent);font-size:1.25rem;font-family:var(--serif);font-weight:600}
+.home-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2.2rem 0}
+.home-tool {padding:1.2rem;border:1px solid var(--line);background:var(--surface);border-radius:4px;display:flex;flex-direction:column;align-items:flex-start}
+.home-tool h2 {font:500 1.4rem var(--serif);margin:0 0 .4rem}
+.home-tool p {font-size:.93rem;color:var(--muted);margin:0 0 1rem;flex:1}
+.lesson-activities {display:flex;flex-wrap:wrap;gap:.75rem;margin:.75rem 0}
+.lesson-activities a {font-size:.9rem}
+.offline-panel {background:var(--accent-soft);border:1px solid var(--line);padding:1.1rem 1.3rem;margin:1.3rem 0 2rem;border-radius:4px}
+.offline-panel h2 {font:500 1.35rem var(--serif);margin:0 0 .4rem}
+.offline-panel p {margin:.4rem 0;color:var(--muted)}
+.offline-panel .offline-state {color:var(--ink);font-size:.92rem}
+.offline-panel .offline-state[data-state=ready] {color:var(--ok);font-weight:600}
+.quiz-offline {text-align:center;font-size:.85rem;margin:1.4rem 0;color:var(--muted)}
+button:disabled {cursor:not-allowed!important;opacity:.65}
+@media(max-width:680px){
+ .activity-header{padding-top:1.6rem}
+ .activity-selects,.lab-layout,.home-tools{grid-template-columns:1fr}
+ .lab-layout{gap:.7rem}
+ .lab-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab-control-label{flex-wrap:wrap}
+ .lab-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){.lab-controls{grid-template-columns:1fr}.lab-results{grid-template-columns:1fr}}

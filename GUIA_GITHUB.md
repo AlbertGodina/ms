@@ -35,3 +35,7 @@ Mantén les rutes relatives perquè funcionin tant en local com en GitHub Pages.
 ## Publicació
 
 A la configuració de GitHub Pages, una web estàtica com aquesta normalment es publica des de `main` i la carpeta arrel. No canviïs la configuració de la publicació durant una prova d'una branca. Després d'integrar els canvis, comprova el desplegament i actualitza la pàgina si tens una còpia anterior a la memòria cau.
+
+## Ús sense connexió
+
+Quan modifiquis el web, actualitza la versió i la llista de fitxers de `sw.js` i regenera `fisica-en-accio-offline.zip` amb `python3 tools/build_offline.py`. Revisa la còpia a `offline.html` i comprova també el ZIP descomprimit abans de fusionar el pull request.

@@ -7,6 +7,7 @@ const questionsMaquines = [
     // ============================================
     {
         question: "Estàs ajudant a casa a moure un moble molt pesat amb una barra de ferro de 2 metres. Si col·loques el punt de suport a 40 cm del moble, quina és la relació entre la força que has de fer tu i el pes del moble?",
+        nivell: "mitja",
         options: [
             "Hauràs de fer la meitat de la força del pes del moble",
             "Hauràs de fer només 1/4 de la força del pes del moble",
@@ -19,6 +20,7 @@ const questionsMaquines = [
     },
     {
         question: "Al pati hi ha un balancí de 4 m amb el suport al centre. Un alumne de 50 kg seu a un extrem i un de 40 kg vol equilibrar-lo a l'altre costat. És possible sense moure el primer alumne?",
+        nivell: "avancat",
         options: [
             "No: hauria de seure a 2,5 m del suport, fora del balancí",
             "Sí, a 2 m del suport",
@@ -31,6 +33,7 @@ const questionsMaquines = [
     },
     {
         question: "Vols obrir la tapa d'una llauna de pintura utilitzant un tornavís com a palanca. Si la tapa ofereix una resistència de 80 N i el tornavís fa un avantatge mecànic de 8, quina força mínima hauràs de fer?",
+        nivell: "basic",
         options: [
             "640 N",
             "80 N",
@@ -43,6 +46,7 @@ const questionsMaquines = [
     },
     {
         question: "Utilitzes un martell d'orelles com a palanca per treure un clau. El clau ofereix una resistència de 200 N a 2 cm del suport. Apliques la força a 30 cm del suport. Quina força necessites?",
+        nivell: "mitja",
         options: [
             "200 N",
             "100 N",
@@ -55,6 +59,7 @@ const questionsMaquines = [
     },
     {
         question: "Al parc hi ha un balancí desigual: un braç mesura 3 m des del suport i l'altre 2 m. Si al costat llarg seu un nen de 30 kg, quina massa ha de tenir el nen del braç curt per equilibrar-lo?",
+        nivell: "mitja",
         options: [
             "20 kg",
             "30 kg",
@@ -67,6 +72,7 @@ const questionsMaquines = [
     },
     {
         question: "Estàs obrint una ampolla amb un obrebotelles. Si fas una força de 20 N a 12 cm del punt de suport i la tapa està a 1,5 cm del suport, quina força s'aplica sobre la tapa?",
+        nivell: "mitja",
         options: [
             "160 N",
             "120 N",
@@ -79,6 +85,7 @@ const questionsMaquines = [
     },
     {
         question: "Vols aixecar una pedra de 150 kg amb una barra de 3 metres. Si col·loques el suport a 50 cm de la pedra, quina força mínima hauràs de fer? (Considera g = 10 m/s²)",
+        nivell: "avancat",
         options: [
             "1500 N",
             "750 N",
@@ -91,6 +98,7 @@ const questionsMaquines = [
     },
     {
         question: "Al taller esteu construint un trencanous. El braç de força mesura 25 cm i el braç de resistència 5 cm. Quin avantatge mecànic ideal té aquesta eina?",
+        nivell: "basic",
         options: [
             "20",
             "10",
@@ -103,6 +111,7 @@ const questionsMaquines = [
     },
     {
         question: "Vols extreure una estaca clavada a terra amb una barra de 1,5 m. La resistència a vèncer és a 10 cm del suport i apliques la força a l'altre extrem. Quina fracció de la resistència has de fer?",
+        nivell: "avancat",
         options: [
             "La mateixa força",
             "1/7 de la força",
@@ -115,6 +124,7 @@ const questionsMaquines = [
     },
     {
         question: "En un braç d'unes alicates, la resistència és de 60 N a 1 cm del pivot i apliques la força a 15 cm del pivot. Quina força has de fer?",
+        nivell: "basic",
         options: [
             "60 N",
             "30 N",
@@ -127,6 +137,7 @@ const questionsMaquines = [
     },
     {
         question: "Amb una barra de palanca, el braç de força mesura 80 cm i el de resistència 5 cm. Si apliques 100 N perpendicularment a la barra, quina resistència pots equilibrar?",
+        nivell: "mitja",
         options: [
             "1600 N",
             "800 N",
@@ -139,6 +150,7 @@ const questionsMaquines = [
     },
     {
         question: "En una romana ideal, la mercaderia està a 10 cm del pivot i una massa d'1 kg es col·loca a 50 cm. Quina massa té la mercaderia quan hi ha equilibri?",
+        nivell: "mitja",
         options: [
             "10 kg",
             "5 kg",
@@ -154,6 +166,7 @@ const questionsMaquines = [
     // ============================================
     {
         question: "Has de pujar la teva bici al garatge que està 2 metres per sobre del carrer. Si utilitzes una rampa de 8 metres de llarg, quina proporció de la força necessites comparada amb aixecar-la verticalment? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "basic",
         options: [
             "El triple de la força",
             "El doble de la força",
@@ -166,6 +179,7 @@ const questionsMaquines = [
     },
     {
         question: "Estàs ajudant a carregar caixes al camió de la mudança. La plataforma està a 1,5 m d'altura i utilitzes una rampa de 6 m. Si cada caixa pesa 400 N, quina força mínima has de fer per pujar-la? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "basic",
         options: [
             "400 N",
             "200 N",
@@ -178,6 +192,7 @@ const questionsMaquines = [
     },
     {
         question: "Al skatepark, hi ha una rampa per pujar a una plataforma d'1 metre d'altura. Si vols que la força necessària sigui només la meitat del teu pes, quant hauria de mesurar la rampa? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "mitja",
         options: [
             "1 metre",
             "2 metres",
@@ -190,6 +205,7 @@ const questionsMaquines = [
     },
     {
         question: "Vols pujar un bidó d'aigua de 250 N a la part posterior d'una furgoneta que està a 80 cm d'altura. Si utilitzes una rampa de 3,2 metres, quina força hauràs de fer? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "mitja",
         options: [
             "250 N",
             "125 N",
@@ -202,6 +218,7 @@ const questionsMaquines = [
     },
     {
         question: "Una caixa de material de 300 N es puja per una rampa recta de 12 m de longitud que salva 3 m d'alçada. Quina força paral·lela a la rampa cal aplicar?",
+        nivell: "basic",
         options: [
             "300 N",
             "150 N",
@@ -214,6 +231,7 @@ const questionsMaquines = [
     },
     {
         question: "Estàs portant la teva maleta (200 N) per una rampa de l'estació que puja 2 metres en una distància de 10 metres. Quina força paral·lela a la rampa has de fer? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "basic",
         options: [
             "200 N",
             "100 N",
@@ -226,6 +244,7 @@ const questionsMaquines = [
     },
     {
         question: "Al camp de futbol necessiten pujar el cotxe de tall de gespa (600 N) a un remolc d'1 metre d'altura. Volen que la força sigui de només 150 N. Quant ha de mesurar la rampa? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "mitja",
         options: [
             "2 metres",
             "3 metres",
@@ -238,6 +257,7 @@ const questionsMaquines = [
     },
     {
         question: "Vols pujar un piano de 800 N a 6 m d'altura per una rampa de pendent constant i 24 m de longitud. Quina força paral·lela a la rampa necessites?",
+        nivell: "basic",
         options: [
             "400 N",
             "300 N",
@@ -250,6 +270,7 @@ const questionsMaquines = [
     },
     {
         question: "Al port hi ha una rampa per pujar mercaderies als vaixells. Si la rampa mesura 15 metres i puja 3 metres, quin és l'avantatge mecànic d'aquesta rampa? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "basic",
         options: [
             "20",
             "10",
@@ -262,6 +283,7 @@ const questionsMaquines = [
     },
     {
         question: "Portes una nevera portàtil de 120 N per una rampa d'accés a la platja. La rampa baixa 1,5 metres en 9 metres de recorregut. Quina força necessites per frenar-la i que no baixi massa ràpid? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "mitja",
         options: [
             "120 N",
             "60 N",
@@ -274,6 +296,7 @@ const questionsMaquines = [
     },
     {
         question: "En una muntanya russa, la primera pujada és una rampa de pendent constant que salva 30 m d'altura en 50 m de recorregut. Si el vagó pesa 5000 N, quina força paral·lela al pla cal per pujar-lo?",
+        nivell: "mitja",
         options: [
             "5000 N",
             "3000 N",
@@ -286,6 +309,7 @@ const questionsMaquines = [
     },
     {
         question: "Una rampa recta salva 20 cm d'altura i mesura 25 cm al llarg del pendent. Quina fracció del pes cal aplicar paral·lelament a la rampa?",
+        nivell: "basic",
         options: [
             "1/2 del pes",
             "4/5 del pes",
@@ -301,6 +325,7 @@ const questionsMaquines = [
     // ============================================
     {
         question: "Al gimnàs de l'escola vols pujar un sac de boxa de 300 N utilitzant un sistema de politges. Si utilitzes 3 politges mòbils, quina força hauràs de fer? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "mitja",
         options: [
             "300 N",
             "150 N",
@@ -313,6 +338,7 @@ const questionsMaquines = [
     },
     {
         question: "Estàs muntant l'escenografia d'una obra de teatre i necessites aixecar un teló de 800 N. Utilitzes un polispast amb 2 politges mòbils. Quanta corda hauràs d'estirar per pujar el teló 5 metres? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "mitja",
         options: [
             "5 metres",
             "10 metres",
@@ -325,6 +351,7 @@ const questionsMaquines = [
     },
     {
         question: "En un polispast amb dos trams de corda sustentadors per cada politja mòbil, vols aixecar una càrrega de 600 N. La força màxima disponible és de 100 N. Quantes politges mòbils necessites com a mínim?",
+        nivell: "avancat",
         options: [
             "2 politges mòbils",
             "3 politges mòbils",
@@ -337,6 +364,7 @@ const questionsMaquines = [
     },
     {
         question: "Al taller de tecnologia esteu construint un muntacàrregues amb politges. Si voleu aixecar una càrrega de 1200 N i teniu disponible una força de 200 N, quantes politges mòbils com a mínim necessiteu? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "avancat",
         options: [
             "2 politges mòbils",
             "3 politges mòbils",
@@ -349,6 +377,7 @@ const questionsMaquines = [
     },
     {
         question: "Utilitzes una politja fixa per pujar un cubell d'aigua de 50 N. Quina força has de fer?",
+        nivell: "basic",
         options: [
             "100 N",
             "50 N",
@@ -361,6 +390,7 @@ const questionsMaquines = [
     },
     {
         question: "Al port utilitzen un polispast ideal amb quatre trams de corda que sostenen el conjunt mòbil. Si la càrrega pesa 2000 N, quina força cal aplicar?",
+        nivell: "basic",
         options: [
             "2000 N",
             "1000 N",
@@ -373,6 +403,7 @@ const questionsMaquines = [
     },
     {
         question: "Vols penjar una planta del sostre amb un polispast de 4 politges mòbils. Si la planta pesa 160 N, quina força has de fer per mantenir-la suspesa? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "mitja",
         options: [
             "160 N",
             "80 N",
@@ -385,6 +416,7 @@ const questionsMaquines = [
     },
     {
         question: "Al bosc hi ha un sistema de politges per pujar el menjar als esportistes que fan tirolina. Amb 2 politges mòbils, si pugen un paquet de 240 N a 10 metres d'altura, quanta corda s'ha estirat? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "mitja",
         options: [
             "10 metres",
             "20 metres",
@@ -397,6 +429,7 @@ const questionsMaquines = [
     },
     {
         question: "Estàs ajudant a muntar una carpa per a una festa. Utilitzeu un polispast amb 1 politja mòbil per tensar la lona que ofereix una resistència de 400 N. Quina força heu de fer? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "basic",
         options: [
             "400 N",
             "200 N",
@@ -409,6 +442,7 @@ const questionsMaquines = [
     },
     {
         question: "En una màquina de gimnàs aixeques una càrrega de 300 N aplicant 150 N. En un muntatge convencional amb dos trams sustentadors per politja mòbil, quin sistema correspon a aquest avantatge ideal?",
+        nivell: "mitja",
         options: [
             "2 politges fixes",
             "1 politja mòbil",
@@ -421,6 +455,7 @@ const questionsMaquines = [
     },
     {
         question: "Vols pujar el teu monopatí elèctric (100 N) a un arbre amb un polispast. Si fas servir 2 politges mòbils i vols pujar-lo 4 metres, quanta corda hauràs d'estirar i quina força faràs? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "avancat",
         options: [
             "16 m de corda i 25 N de força",
             "8 m de corda i 50 N de força",
@@ -433,6 +468,7 @@ const questionsMaquines = [
     },
     {
         question: "Al parc d'aventura necessiten pujar material (900 N) amb un sistema de politges. Si disposen d'una força màxima de 150 N, com a mínim quantes politges mòbils necessiten? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "avancat",
         options: [
             "2 politges mòbils",
             "3 politges mòbils",
@@ -445,6 +481,7 @@ const questionsMaquines = [
     },
     {
         question: "Al cim d'una muntanya hi ha un refugi. Utilitzen politges per pujar subministraments. Amb 5 politges mòbils poden pujar una càrrega de 2000 N. Quina força fan? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "basic",
         options: [
             "400 N",
             "200 N",
@@ -457,6 +494,7 @@ const questionsMaquines = [
     },
     {
         question: "En un model ideal de politja mòbil amb dos trams sustentadors, una caixa pesa 500 N. Quina força cal aplicar per mantenir-la en equilibri?",
+        nivell: "basic",
         options: [
             "500 N",
             "250 N",
@@ -472,6 +510,7 @@ const questionsMaquines = [
     // ============================================
     {
         question: "En un braç d'unes tisores, fas 60 N a 8 cm del pivot. El cartró és a 2 cm del pivot. Quina força transmet aquesta fulla al cartró segons el model ideal?",
+        nivell: "mitja",
         options: [
             "240 N",
             "120 N",
@@ -484,6 +523,7 @@ const questionsMaquines = [
     },
     {
         question: "Al gimnàs utilitzes una màquina de politges. Si aixeques una càrrega de 40 kg (400 N) aplicant una força de 200 N, quin avantatge mecànic té aquesta màquina?",
+        nivell: "basic",
         options: [
             "2",
             "3",
@@ -496,6 +536,7 @@ const questionsMaquines = [
     },
     {
         question: "Utilitzes un carro de mà per transportar 60 kg de sorra. La càrrega està a 30 cm de la roda (punt de suport) i tu aguantes les nanses a 1,5 metres de la roda. Quina força fas? (g = 10 m/s²)",
+        nivell: "avancat",
         options: [
             "600 N",
             "300 N",
@@ -508,6 +549,7 @@ const questionsMaquines = [
     },
     {
         question: "En una balança de braços desiguals, hi ha 2 kg de pomes a 20 cm del suport. Quina massa cal posar a l'altre costat a 40 cm del suport per equilibrar-la?",
+        nivell: "mitja",
         options: [
             "4 kg",
             "2 kg",
@@ -520,6 +562,7 @@ const questionsMaquines = [
     },
     {
         question: "Utilitzes una eina de jardineria amb forma de palanca per treure males herbes. Si la resistència de l'arrel és 120 N a 5 cm del pivot i tu fas força a 40 cm del pivot, quina força necessites?",
+        nivell: "basic",
         options: [
             "120 N",
             "60 N",
@@ -535,6 +578,7 @@ const questionsMaquines = [
     // ============================================
     {
         question: "En quin tipus de palanca es troba el punt de suport entre la força aplicada i la resistència (la càrrega)?",
+        nivell: "basic",
         options: [
             "Palanca de 1r grau",
             "Palanca de 2n grau",
@@ -547,6 +591,7 @@ const questionsMaquines = [
     },
     {
         question: "El carretó de mà (el de la construcció, amb una roda al davant) és una palanca de...",
+        nivell: "basic",
         options: [
             "1r grau",
             "2n grau",
@@ -559,6 +604,7 @@ const questionsMaquines = [
     },
     {
         question: "La canya de pescar és una palanca de...",
+        nivell: "basic",
         options: [
             "1r grau",
             "2n grau",
@@ -571,6 +617,7 @@ const questionsMaquines = [
     },
     {
         question: "Quina d'aquestes eines és una palanca de 2n grau?",
+        nivell: "basic",
         options: [
             "Les tisores",
             "El trencanous",
@@ -583,6 +630,7 @@ const questionsMaquines = [
     },
     {
         question: "Una palanca de 3 m té la càrrega de 1200 N a un extrem i el punt de suport a 0,5 m de la càrrega. Quina força cal aplicar a l'altre extrem per equilibrar-la?",
+        nivell: "avancat",
         options: [
             "240 N",
             "480 N",
@@ -595,6 +643,7 @@ const questionsMaquines = [
     },
     {
         question: "Vols aixecar una càrrega de 900 N amb una força de només 150 N. Si la càrrega és a 0,4 m del punt de suport, a quina distància del suport has d'aplicar la força?",
+        nivell: "mitja",
         options: [
             "0,067 m",
             "1,5 m",
@@ -607,6 +656,7 @@ const questionsMaquines = [
     },
     {
         question: "Una palanca té un braç de força de 1,8 m i un braç de resistència de 0,3 m. Quin és el seu avantatge mecànic?",
+        nivell: "basic",
         options: [
             "0,17",
             "1,5",
@@ -619,6 +669,7 @@ const questionsMaquines = [
     },
     {
         question: "Un balancí de 4 m té el suport al centre. Un nen de 30 kg seu a un extrem. A quina distància del centre s'ha d'asseure un altre nen de 40 kg perquè el balancí quedi en equilibri?",
+        nivell: "avancat",
         options: [
             "1,5 m",
             "2 m",
@@ -634,6 +685,7 @@ const questionsMaquines = [
     // ============================================
     {
         question: "Una caixa de 400 N es puja per una rampa de 6 m de longitud i 1,5 m d'alçada. Quina força cal fer? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "basic",
         options: [
             "26,7 N",
             "100 N",
@@ -646,6 +698,7 @@ const questionsMaquines = [
     },
     {
         question: "Cal pujar un moble de 600 N a una furgoneta que té el terra a 90 cm d'altura. L'operari només pot fer una força de 180 N. Quina és la longitud mínima de la rampa? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "avancat",
         options: [
             "0,27 m",
             "1,2 m",
@@ -658,6 +711,7 @@ const questionsMaquines = [
     },
     {
         question: "Una rampa de 8 m de llarg salva un desnivell de 2 m. Quin és el seu avantatge mecànic? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "basic",
         options: [
             "0,25",
             "4",
@@ -670,6 +724,7 @@ const questionsMaquines = [
     },
     {
         question: "Si allarguem una rampa mantenint la mateixa alçada, què passa?",
+        nivell: "basic",
         options: [
             "La força augmenta i el camí s'escurça",
             "La força no canvia",
@@ -682,6 +737,7 @@ const questionsMaquines = [
     },
     {
         question: "Una persona de 70 kg en una cadira de rodes de 20 kg puja per una rampa de 5 m de llarg i 0,5 m d'alçada. Quina és la força mínima que cal fer? (g = 10 m/s²) Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "avancat",
         options: [
             "900 N",
             "450 N",
@@ -694,6 +750,7 @@ const questionsMaquines = [
     },
     {
         question: "Per pujar un bidó de 1500 N s'utilitza una rampa amb un avantatge mecànic de 5. Quina força s'ha d'aplicar? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "basic",
         options: [
             "7500 N",
             "300 N",
@@ -709,6 +766,7 @@ const questionsMaquines = [
     // ============================================
     {
         question: "Quina és la funció d'una politja fixa simple?",
+        nivell: "basic",
         options: [
             "Multiplicar la força per dos",
             "Canviar el sentit de la força",
@@ -721,6 +779,7 @@ const questionsMaquines = [
     },
     {
         question: "Una politja fixa simple aixeca una caixa de 25 kg. Quina força cal fer? (g = 10 m/s²)",
+        nivell: "mitja",
         options: [
             "125 N",
             "250 N",
@@ -733,6 +792,7 @@ const questionsMaquines = [
     },
     {
         question: "Un polispast amb una politja fixa i una de mòbil (avantatge mecànic 2) aixeca una càrrega de 800 N. Quina força cal fer?",
+        nivell: "basic",
         options: [
             "1600 N",
             "800 N",
@@ -745,6 +805,7 @@ const questionsMaquines = [
     },
     {
         question: "Un polispast amb 3 politges mòbils (i 3 de fixes) aixeca una càrrega de 1200 N. Quina força cal fer? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "mitja",
         options: [
             "400 N",
             "600 N",
@@ -757,6 +818,7 @@ const questionsMaquines = [
     },
     {
         question: "Quin és l'avantatge mecànic d'un polispast amb 4 politges mòbils? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "basic",
         options: [
             "4",
             "16",
@@ -769,6 +831,7 @@ const questionsMaquines = [
     },
     {
         question: "Per pujar una càrrega 3 m amb un polispast d'avantatge mecànic 4, quanta corda s'ha d'estirar?",
+        nivell: "basic",
         options: [
             "3 m",
             "12 m",
@@ -781,6 +844,7 @@ const questionsMaquines = [
     },
     {
         question: "Vols pujar una càrrega de 2400 N fent una força de 300 N. Quantes politges mòbils, com a mínim, ha de tenir el polispast? Considera dos trams sustentadors per cada politja mòbil.",
+        nivell: "avancat",
         options: [
             "2",
             "4",
@@ -793,6 +857,7 @@ const questionsMaquines = [
     },
     {
         question: "Un polispast permet fer la meitat de força. Què passa amb la corda que cal estirar?",
+        nivell: "basic",
         options: [
             "Cal estirar la meitat de corda",
             "Cal estirar la mateixa corda",
@@ -808,6 +873,7 @@ const questionsMaquines = [
     // ============================================
     {
         question: "Què tenen en comú les màquines simples ideals, siguin palanques, plans inclinats o politges? Suposa un pla ideal de pendent constant, sense fregament.",
+        nivell: "basic",
         options: [
             "Sempre redueixen la força necessària",
             "Poden modificar la força, el sentit o el desplaçament, però no estalvien treball",
