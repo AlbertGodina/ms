@@ -3,7 +3,7 @@
 // i el tipus de dada o situació. Es considera g = 10 m/s².
 const questionsEnergia = [
     {
-        question: "Empenys un carretó de la compra amb una força de 40 N durant 25 metres. Quin treball has fet?",
+        question: "Empenys un carretó de la compra amb una força constant de 40 N en la direcció del moviment durant 25 metres. Quin treball has fet?",
         options: [
             "65 J",
             "1000 J",
@@ -12,10 +12,10 @@ const questionsEnergia = [
         ],
         correct: 1,
         tags: ["treball"],
-        explanation: "El treball és força per distància: W = F · d = 40 N × 25 m = 1000 J."
+        explanation: "Quan la força és constant i paral·lela al desplaçament, W = F · d = 40 N × 25 m = 1000 J."
     },
     {
-        question: "Per pujar una caixa a una taula d'1,2 m d'alçada has fet un treball de 180 J. Quina força has hagut de fer?",
+        question: "En aixecar verticalment una caixa 1,2 m has fet un treball de 180 J amb una força constant cap amunt. Quina força has aplicat?",
         options: [
             "150 N",
             "216 N",
@@ -27,7 +27,7 @@ const questionsEnergia = [
         explanation: "Aïllem la força de W = F · d: F = W / d = 180 J / 1,2 m = 150 N."
     },
     {
-        question: "Per arrossegar un sac de sorra has fet un treball de 600 J aplicant una força constant de 30 N. Quina distància has recorregut?",
+        question: "Per arrossegar un sac de sorra has fet un treball de 600 J aplicant una força constant de 30 N en la direcció del moviment. Quina distància has recorregut?",
         options: [
             "18000 m",
             "0,05 m",
@@ -51,7 +51,7 @@ const questionsEnergia = [
         explanation: "La força és el pes: F = m · g = 8 × 10 = 80 N. L'altura total és 3 × 3 = 9 m. Per tant W = 80 N × 9 m = 720 J."
     },
     {
-        question: "Un motor de grua aixeca un palet amb una força de 3000 N fins a 4 m d'altura en 6 s. Quina és la seva potència?",
+        question: "Un motor de grua aixeca un palet amb una força vertical constant de 3000 N fins a 4 m d'altura en 6 s. Quina potència mecànica mitjana desenvolupa?",
         options: [
             "500 W",
             "2000 W",
@@ -111,7 +111,7 @@ const questionsEnergia = [
         explanation: "La potència útil és la potència total pel rendiment: P útil = 2000 W × 0,85 = 1700 W."
     },
     {
-        question: "Una cinta transportadora fa una força de 800 N per moure unes caixes 20 m en 8 s. El motor que la mou té una potència de 2200 W. Quin és el rendiment de la cinta?",
+        question: "Una cinta transportadora aplica una força de 800 N en la direcció del moviment per desplaçar caixes 20 m en 8 s. El motor absorbeix 2200 W. Quin és el rendiment del conjunt motor-cinta?",
         options: [
             "72,7 %",
             "90,9 %",
@@ -123,7 +123,7 @@ const questionsEnergia = [
         explanation: "Treball útil: 800 N × 20 m = 16000 J. Potència útil: 16000 J / 8 s = 2000 W. Rendiment: 2000 / 2200 × 100 = 90,9 %."
     },
     {
-        question: "Una bombeta incandescent absorbeix 60 W d'energia elèctrica i només n'emet 6 W en forma de llum. Quin és el seu rendiment?",
+        question: "Una bombeta incandescent absorbeix una potència elèctrica de 60 W i emet 6 W en forma de llum útil. Quin és el seu rendiment?",
         options: [
             "90 %",
             "54 %",
@@ -132,7 +132,7 @@ const questionsEnergia = [
         ],
         correct: 2,
         tags: ["rendiment", "transformacions d'energia"],
-        explanation: "Rendiment = P útil / P total × 100 = 6 / 60 × 100 = 10 %. La resta (54 W) es perd en forma de calor."
+        explanation: "η = P útil / P consumida × 100 = 6/60 × 100 = 10 %. Els altres 54 W es transfereixen principalment en forma no útil per il·luminar."
     },
     {
         question: "Un motor absorbeix 800 W i té un rendiment del 75 %. Quina potència es perd (principalment en forma de calor)?",
@@ -147,7 +147,7 @@ const questionsEnergia = [
         explanation: "Potència útil = 800 × 0,75 = 600 W. Potència perduda = total − útil = 800 − 600 = 200 W."
     },
     {
-        question: "Un ascensor i la seva càrrega pesen 900 kg i pugen 18 m en 24 s. Quina és la potència útil que desenvolupa el motor? (g = 10 m/s²)",
+        question: "Un ascensor i la seva càrrega tenen una massa total de 900 kg i pugen 18 m en 24 s a velocitat constant. Sense considerar contrapesos ni altres efectes, quina potència útil cal per elevar-los? (g = 10 m/s²)",
         options: [
             "675 W",
             "6750 W",
@@ -159,7 +159,7 @@ const questionsEnergia = [
         explanation: "Pes: 900 × 10 = 9000 N. Treball: 9000 N × 18 m = 162000 J. Potència: 162000 J / 24 s = 6750 W."
     },
     {
-        question: "El motor de l'ascensor anterior absorbeix 8000 W i desenvolupa una potència útil de 6750 W. Quin és el seu rendiment?",
+        question: "El motor d'un ascensor absorbeix 8000 W i desenvolupa una potència útil de 6750 W. Quin és el seu rendiment?",
         options: [
             "27,1 %",
             "67,5 %",
@@ -168,10 +168,10 @@ const questionsEnergia = [
         ],
         correct: 2,
         tags: ["rendiment", "potència"],
-        explanation: "Rendiment = 6750 / 8000 × 100 = 84,4 %. Recorda que mai pot ser superior al 100 %."
+        explanation: "η = 6750/8000 × 100 ≈ 84,4 %. En una conversió energètica, el rendiment no pot superar el 100 % si es comptabilitzen totes les entrades."
     },
     {
-        question: "Una grua tarda 10 s a pujar una càrrega al quart pis; un obrer, que la puja a pols, tarda 1 hora. Què és cert?",
+        question: "Una grua i un operari eleven la mateixa càrrega a la mateixa altura; la grua tarda 10 s i l'operari una hora. Què és cert respecte del treball útil contra el pes?",
         options: [
             "La grua fa més treball que l'obrer",
             "L'obrer té més potència que la grua",
@@ -180,7 +180,7 @@ const questionsEnergia = [
         ],
         correct: 2,
         tags: ["treball", "potència", "conceptual"],
-        explanation: "El treball depèn de la força i de la distància, i és igual per als dos. La potència és el treball dividit pel temps: la grua el fa en molt menys temps, per tant té més potència."
+        explanation: "El treball útil contra el pes és el mateix: W = m·g·h. Com que la grua triga menys temps, té una potència útil mitjana més gran."
     },
     {
         question: "En un taller una màquina elevadora puja un cotxe de 1200 kg fins a 180 cm d'altura en 20 s. Quina potència desenvolupa? (g = 10 m/s²)",
@@ -195,16 +195,16 @@ const questionsEnergia = [
         explanation: "Força: 1200 × 10 = 12000 N. Altura: 180 cm = 1,8 m. Treball: 12000 × 1,8 = 21600 J. Potència: 21600 J / 20 s = 1080 W."
     },
     {
-        question: "Pot existir en la realitat una màquina amb un rendiment del 100 %?",
+        question: "Per què el rendiment mecànic d'una màquina real amb fregament és inferior al 100 %?",
         options: [
-            "Sí, si està ben engreixada",
-            "Sí, si és elèctrica",
-            "No, sempre hi ha pèrdues, per exemple en forma de calor",
-            "No, perquè l'energia es destrueix en funcionar"
+            "Perquè el treball útil és més gran que el consumit",
+            "Perquè el fregament crea energia",
+            "Perquè part de l'energia d'entrada es transforma en energia no útil per a la funció mecànica",
+            "Perquè l'energia es destrueix"
         ],
         correct: 2,
         tags: ["rendiment", "transformacions d'energia", "conceptual"],
-        explanation: "En tota màquina real una part de l'energia es transforma en calor (fregament, escalfament). L'energia no es destrueix, però no tota és útil, així que el rendiment sempre és inferior al 100 %."
+        explanation: "El fregament transforma part de l'energia mecànica en energia interna de les peces i de l'entorn. L'energia es conserva, però no tota acaba com a treball mecànic útil."
     },
     {
         question: "Una bomba hidràulica puja 500 kg d'aigua a un dipòsit situat a 6 m d'altura en 10 s. Si el seu motor absorbeix 4000 W, quin és el rendiment? (g = 10 m/s²)",
@@ -231,7 +231,7 @@ const questionsEnergia = [
         ],
         correct: 1,
         tags: ["transformacions d'energia", "conceptual"],
-        explanation: "El panell solar rep llum (energia lumínica) i la transforma en energia elèctrica."
+        explanation: "El panell rep energia de la radiació solar (energia radiant) i transforma una part en energia elèctrica."
     },
     {
         question: "Mentre es carrega la bateria d'un telèfon mòbil, l'energia elèctrica es transforma principalment en...",
@@ -243,31 +243,31 @@ const questionsEnergia = [
         ],
         correct: 1,
         tags: ["transformacions d'energia", "conceptual"],
-        explanation: "En una bateria s'emmagatzema energia en forma química. Quan s'usa, aquesta energia química torna a transformar-se en elèctrica."
+        explanation: "Durant la càrrega s'emmagatzema energia química a la bateria. Quan es descarrega, es transfereix energia elèctrica al circuit. Una part es dissipa en cada procés."
     },
     {
         question: "Un ciclista frena fins a aturar-se. L'energia cinètica de la bicicleta es transforma sobretot en...",
         options: [
             "Energia elèctrica",
             "Energia química",
-            "Energia tèrmica (calor)",
+            "Energia interna o tèrmica",
             "Energia potencial"
         ],
         correct: 2,
         tags: ["transformacions d'energia", "conceptual"],
-        explanation: "El fregament dels frens escalfa les peces: l'energia cinètica es converteix en calor."
+        explanation: "Amb frens de fregament, l'energia cinètica es transforma principalment en energia interna de les peces i de l'entorn, que s'escalfen."
     },
     {
         question: "Quina d'aquestes cadenes representa una central hidroelèctrica?",
         options: [
-            "Química, tèrmica, elèctrica",
-            "Lumínica, elèctrica, mecànica",
-            "Elèctrica, cinètica, potencial",
-            "Potencial de l'aigua, cinètica (turbina), elèctrica (alternador)"
+            "Química → tèrmica → elèctrica",
+            "Radiant → elèctrica → mecànica",
+            "Elèctrica → cinètica → potencial",
+            "Potencial gravitatòria → mecànica → elèctrica"
         ],
         correct: 3,
         tags: ["transformacions d'energia", "conceptual"],
-        explanation: "L'aigua embassada té energia potencial; en caure mou una turbina (cinètica) que fa girar un alternador, que produeix energia elèctrica."
+        explanation: "L'aigua embassada té energia potencial gravitatòria; en caure i fluir acciona una turbina i l'alternador transforma energia mecànica en elèctrica."
     },
     {
         question: "Una pilota cau des d'una taula. Mentre cau, la seva energia potencial es va transformant en...",
@@ -291,10 +291,10 @@ const questionsEnergia = [
         ],
         correct: 2,
         tags: ["transformacions d'energia", "conceptual"],
-        explanation: "L'energia total es conserva. El que passa és que una part es transforma en una forma no aprofitable, normalment calor, i la considerem energia perduda."
+        explanation: "L'energia total d'un sistema aïllat es conserva. Pot transformar-se o, en sistemes oberts, transferir-se. L'energia dissipada no desapareix: deixa de ser útil per a la funció que estudiem."
     },
     {
-        question: "Una estufa elèctrica transforma l'energia elèctrica en energia tèrmica. Quin és, aproximadament, el seu rendiment com a aparell de calefacció?",
+        question: "Una estufa elèctrica resistiva transforma energia elèctrica en energia tèrmica dins d'una habitació. Quin és, aproximadament, el seu rendiment respecte a l'energia elèctrica que rep?",
         options: [
             "Gairebé el 100 %",
             "50 %",
@@ -303,13 +303,13 @@ const questionsEnergia = [
         ],
         correct: 0,
         tags: ["transformacions d'energia", "rendiment"],
-        explanation: "En una estufa el que volem és calor, i l'energia elèctrica es transforma pràcticament tota en calor útil. Per això el seu rendiment com a escalfador és molt alt."
+        explanation: "Si considerem útil tota la calor cedida a l'habitació, pràcticament tota l'energia elèctrica que rep l'estufa esdevé energia tèrmica útil. No és el mateix que l'eficiència global de producció d'electricitat."
     },
     // ============================================
     // TREBALL (ampliació)
     // ============================================
     {
-        question: "Un jardiner empeny un carretó amb una força de 80 N al llarg de 12 m. Quin treball fa?",
+        question: "Un jardiner empeny un carretó amb una força constant de 80 N en la direcció del moviment al llarg de 12 m. Quin treball fa?",
         options: [
             "92 J",
             "6,7 J",
@@ -321,7 +321,7 @@ const questionsEnergia = [
         explanation: "W = F · d = 80 N × 12 m = 960 J."
     },
     {
-        question: "Per arrossegar una caixa 25 m hem fet un treball de 1500 J. Quina força hem aplicat?",
+        question: "Per arrossegar una caixa 25 m hem fet un treball de 1500 J. Hem aplicat una força constant paral·lela al moviment. Quina força hem aplicat?",
         options: [
             "60 N",
             "37 500 N",
@@ -333,7 +333,7 @@ const questionsEnergia = [
         explanation: "F = W / d = 1500 J / 25 m = 60 N."
     },
     {
-        question: "Un treball de 2400 J s'ha fet aplicant una força de 120 N. Quina distància s'ha recorregut?",
+        question: "Un treball de 2400 J s'ha fet aplicant una força constant de 120 N en la direcció del desplaçament. Quina distància s'ha recorregut?",
         options: [
             "288 000 m",
             "20 m",
@@ -357,7 +357,7 @@ const questionsEnergia = [
         explanation: "El pes és 25 · 10 = 250 N. El treball és W = 250 N × 1,6 m = 400 J."
     },
     {
-        question: "Empenys una paret amb molta força, però la paret no es mou. Quin treball fas?",
+        question: "Empenys una paret amb molta força, però no es mou. Quin treball mecànic fas sobre la paret?",
         options: [
             "Zero, perquè no hi ha desplaçament",
             "Molt gran, perquè fas molta força",
@@ -366,7 +366,7 @@ const questionsEnergia = [
         ],
         correct: 0,
         tags: ["treball", "conceptual"],
-        explanation: "El treball és força per desplaçament. Si no hi ha desplaçament (d = 0), el treball és zero, per molta força que es faci."
+        explanation: "El treball mecànic sobre la paret és zero perquè el desplaçament és zero. Això no significa que el cos no consumeixi energia."
     },
     // ============================================
     // POTÈNCIA (ampliació)
@@ -396,7 +396,7 @@ const questionsEnergia = [
         explanation: "1 kW són 1000 W, per tant 1800 W = 1800 / 1000 = 1,8 kW."
     },
     {
-        question: "Un motor de 400 W funciona durant 5 minuts. Quin treball realitza?",
+        question: "Un motor desenvolupa una potència mecànica constant de 400 W durant 5 minuts. Quin treball realitza?",
         options: [
             "2000 J",
             "1200 J",
@@ -408,7 +408,7 @@ const questionsEnergia = [
         explanation: "Primer passem el temps a segons: 5 min = 300 s. De P = W / t, W = P · t = 400 W × 300 s = 120 000 J."
     },
     {
-        question: "Una persona de 60 kg puja unes escales fins a 4 m d'altura en 8 s. Quina és la seva potència? (g = 10 m/s²)",
+        question: "Una persona de massa 60 kg puja unes escales fins a 4 m d'altura en 8 s. Quina és la potència útil mitjana respecte a l'augment d'energia potencial gravitatòria? (g = 10 m/s²)",
         options: [
             "75 W",
             "4800 W",
@@ -468,7 +468,7 @@ const questionsEnergia = [
         ],
         correct: 0,
         tags: ["rendiment", "transformacions d'energia", "conceptual"],
-        explanation: "Un rendiment més alt vol dir que s'aprofita una part més gran de l'energia que rep. La LED transforma més energia elèctrica en llum i menys en calor."
+        explanation: "Per produir una quantitat de llum equivalent, una bombeta LED necessita menys potència elèctrica que una incandescent. El resultat concret depèn de les bombetes comparades."
     },
     {
         question: "Un muntacàrregues puja una càrrega de 150 kg fins a 8 m en 10 s. El seu motor absorbeix 2000 W. Quin és el rendiment? (g = 10 m/s²)",
@@ -483,3 +483,4 @@ const questionsEnergia = [
         explanation: "Pes: 1500 N. Treball útil: 1500 · 8 = 12 000 J. Potència útil: 12 000 / 10 = 1200 W. Rendiment: 1200 / 2000 × 100 = 60 %."
     }
 ];
+
