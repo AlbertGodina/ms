@@ -6,9 +6,11 @@ Recurs d'aprenentatge autònom i ampliació de Tecnologia i Digitalització per 
 
 - `index.html`: portada.
 - `teoria/`: set mòduls (energia, treball, potència, rendiment, palanques, pla inclinat i politges).
-- `practica.html`: 105 exercicis autocorrectius classificats en tres nivells; pràctica amb pistes i autoavaluació de fins a cinc preguntes.
+- `practica.html`: 105 exercicis autocorrectius classificats en tres nivells; pràctica amb pistes i autoavaluació configurable de 5, 10, 15 o 20 preguntes (segons la disponibilitat), navegació lliure i retroacció final.
 - `generatius.html`: 21 plantilles (una per tema i nivell), dades variables, respostes numèriques o conceptuals, tres pistes i resolució. S'accepten decimals amb coma o punt i arrodoniment a dues decimals.
 - `laboratori.html`: cinc simulacions (palanca, pla inclinat amb fregament, politges, rendiment i comparació de potències).
+- `progres.html`: resum per tema, historial de sessions, quadern d’errors i còpies JSON.
+- `progress.js`, `progres-ui.js` i `progress.css`: seguiment local i interfície de progrés.
 - `offline.html`: ús sense connexió i descàrrega del web complet.
 - `questions-*.js`, `questions.js` i `script.js`: banc original i lògica del test.
 - `generators.js`, `generatius.js`, `lab-models.js` i `lab.js`: models deterministes a partir de les dades de cada exercici i controls interactius.
@@ -40,6 +42,7 @@ Cada mòdul enllaça a la pràctica, als problemes generatius i al laboratori pe
 python3 -m http.server 8000
 node tests/questions.test.js
 node tests/quiz-flow.test.js
+node tests/progress.test.js
 node tests/activities.test.js
 node tests/ui-activities.test.js
 node tests/offline.test.js
@@ -48,7 +51,17 @@ python3 tests/links_test.py
 
 Per comprovar el mode fora de línia en un navegador: obre http://localhost:8000/offline.html, espera la confirmació, activa el mode Offline a les eines de desenvolupador i refresca la portada, un enllaç de teoria que no havies visitat i els problemes i laboratoris; prova també la còpia ZIP descomprimida.
 
-L'autoavaluació és formativa: les respostes es troben al codi. Els recomptes dels problemes pertanyen a la sessió actual, no s'envien ni es desen resultats personals.
+## Autoavaluació, historial i quadern d'errors
+
+L'autoavaluació és formativa: les respostes es troben al codi. No és una eina d'examen qualificable ni de seguiment del professorat. El progrés es desa al navegador, sense comptes ni enviament de respostes al servidor, mitjançant localStorage. No s'hi introdueixen noms. Es conserven els últims 4.000 intents, 200 autoavaluacions i el quadern.
+
+- Els encerts amb pistes (o després d'un error en el mateix problema generatiu) es registren com a resolts amb ajuda.
+- Els errors de test es recuperen amb l'identificador estable de cada pregunta. Els generatius es revisen amb una nova variant del mateix tema i nivell. Només un encert sense ajuda tanca l'error.
+- Les omissions de l'autoavaluació compten en la nota però no es registren com a errors.
+- Les còpies JSON s'importen combinant-les amb el progrés existent. Es poden eliminar les dades locals amb confirmació.
+- El progrés és propi del navegador, perfil i origen. Per tenir-lo compartit entre pàgines sense connexió, és preferible fer servir la memòria cau del web publicat o un servidor local. En obrir el ZIP per file://, alguns navegadors aïllen les dades per pàgina; exporta/importa còpies JSON per traslladar-les.
+
+No es modifica ni es reordena l'identificador de les preguntes existents quan s'editen els bancs.
 
 ## Llicència
 

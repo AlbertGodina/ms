@@ -46,6 +46,10 @@ window.addEventListener('DOMContentLoaded', () => {
     let selectedLevel = 'tots';
     let practiceDeck = [];
     let hintIndex = 0;
+    let requestedCount = 5, examRecorded = false, practiceAnswered = false;
+    let reviewQueue = null, reviewTotal = 0, reviewDone = 0, finishConfirmation = false;
+    const allQuestions = Object.values(BLOCS).flatMap(b => b.preguntes);
+    const validCounts = [5,10,15,20];
     const topicPages = {
         "transformacions d'energia": 'energia', treball: 'treball',
         'potència': 'potencia', rendiment: 'rendiment', palanca: 'palanca',
@@ -61,6 +65,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const topic = params.get('tema');
     if (BLOCS[activeBlock].temes.includes(topic)) selectedTags.add(topic);
     if (Object.prototype.hasOwnProperty.call(NIVELLS, params.get('nivell'))) selectedLevel = params.get('nivell');
+    if (validCounts.includes(Number(params.get('n')))) requestedCount = Number(params.get('n'));
 
     function modelNote(q) {
         const tags = q.tags;
@@ -71,7 +76,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     function renderTheoryLink(container, q) {
         container.replaceChildren();
-        const key = BLOCS[activeBlock].temes.find(t => q.tags.includes(t));
+        const key = q.tags.find(t => Object.prototype.hasOwnProperty.call(topicPages,t));
         if (!key || !topicPages[key]) return;
         const link = document.createElement('a');
         link.href = 'teoria/' + topicPages[key] + '.html';
@@ -198,6 +203,20 @@ window.addEventListener('DOMContentLoaded', () => {
         button.textContent = 'Mostra una pista';
     }
 
+    function renderCountFilter() {
+        const container = document.getElementById('exam-count-filter');
+        container.innerHTML = '';
+        for (const n of validCounts) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'chip' + (n===requestedCount?' active':'');
+            chip.textContent = String(n);
+            chip.setAttribute('aria-pressed',String(n===requestedCount));
+            chip.addEventListener('click',()=>{requestedCount=n;renderCountFilter();updatePoolInfo();});
+            container.appendChild(chip);
+        }
+    }
+
     function updatePoolInfo() {
         const pool = getPool();
         practiceDeck = [];
@@ -205,7 +224,8 @@ window.addEventListener('DOMContentLoaded', () => {
         info.textContent = selectedTags.size === 0 && selectedLevel === 'tots'
             ? `Sortiran preguntes de tot el bloc (${pool.length}). Tria etiquetes per centrar-te en un tema.`
             : `${pool.length} preguntes amb els filtres triats.`;
-        const nExam = Math.min(5, pool.length);
+        const nExam = Math.min(requestedCount, pool.length);
+        document.getElementById('exam-size-note').textContent = nExam < requestedCount ? 'Amb aquests filtres hi ha '+nExam+' preguntes disponibles. No se’n repetiran.' : '';
         document.getElementById('exam-desc').textContent = `${nExam} preguntes amb retroacció al final`;
         practiceBtnStart.disabled = pool.length === 0;
         examBtnStart.disabled = pool.length === 0;
@@ -215,6 +235,7 @@ window.addEventListener('DOMContentLoaded', () => {
         if (redrawBlocks) renderBlockSelector();
         renderTagFilter();
         renderLevelFilter();
+        renderCountFilter();
         updatePoolInfo();
     }
 
@@ -225,6 +246,8 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function goToStart() {
+        reviewQueue = null; reviewDone = 0; reviewTotal = 0;
+        document.getElementById('practice-mode-label').textContent = 'Pràctica';
         showScreen(startScreen);
         currentMode = null;
         currentQuestion = null;
@@ -235,6 +258,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     function startPracticeMode() {
         console.log('Iniciant mode pràctica...');
+        reviewQueue = null;
         currentMode = 'practice';
         showScreen(practiceScreen);
         loadNextPracticeQuestion();
@@ -243,7 +267,9 @@ window.addEventListener('DOMContentLoaded', () => {
     function startExamMode() {
         console.log('Iniciant mode examen...');
         currentMode = 'exam';
-        examQuestions = getRandomQuestions(5, getPool());
+        examQuestions = getRandomQuestions(requestedCount, getPool());
+        if(!examQuestions.length)return;
+        examRecorded=false;finishConfirmation=false;
         userAnswers = new Array(examQuestions.length).fill(null);
         currentQuestionIndex = 0;
         showScreen(examScreen);
@@ -251,7 +277,12 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadNextPracticeQuestion() {
-        // Obtenir una pregunta aleatòria
+        // En mode repàs es consumeix una cua finita, sense afegir preguntes.
+        if(reviewQueue!==null){
+            if(!reviewQueue.length){goToStart();document.getElementById('practice-notice').textContent='Repàs completat. Consulta el quadern per veure els errors pendents.';return;}
+            currentQuestion=reviewQueue.shift();
+            document.getElementById('practice-mode-label').textContent='Repàs '+(reviewDone+1)+' de '+reviewTotal;
+        }else{
         if (!practiceDeck.length) {
             practiceDeck = shuffleArray(getPool());
             if (practiceDeck.length > 1 && practiceDeck[practiceDeck.length-1] === currentQuestion) {
@@ -259,7 +290,11 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         }
         currentQuestion = practiceDeck.pop();
+        }
+        if(!currentQuestion){goToStart();return;}
+        practiceAnswered=false;
         resetHints();
+        practiceNextBtn.textContent='Següent pregunta';
         document.getElementById('practice-model').textContent = modelNote(currentQuestion);
         renderTheoryLink(document.getElementById('practice-theory'), currentQuestion);
         renderTags('practice-tags', [...currentQuestion.tags, NIVELLS[currentQuestion.nivell]]);
@@ -286,6 +321,8 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadExamQuestion() {
+        finishConfirmation=false;
+        document.getElementById('exam-finish-note').textContent='';
         const question = examQuestions[currentQuestionIndex];
         
         // Actualitzar número de pregunta
@@ -321,6 +358,21 @@ window.addEventListener('DOMContentLoaded', () => {
         // Actualitzar barra de progrés
         const progress = ((currentQuestionIndex + 1) / examQuestions.length) * 100;
         document.getElementById('exam-progress').style.width = `${progress}%`;
+        renderExamNavigation();
+    }
+
+    function renderExamNavigation(){
+        const nav=document.getElementById('exam-question-nav');nav.replaceChildren();
+        const answered=userAnswers.filter(a=>a!==null).length;
+        document.getElementById('exam-answer-count').textContent=answered+' de '+examQuestions.length+' respostes';
+        examQuestions.forEach((q,i)=>{
+            const b=document.createElement('button');b.type='button';b.textContent=String(i+1);
+            b.className='exam-number'+(userAnswers[i]!==null?' answered':'')+(i===currentQuestionIndex?' current':'');
+            b.setAttribute('aria-label','Pregunta '+(i+1)+(userAnswers[i]!==null?', resposta':', pendent'));
+            if(i===currentQuestionIndex)b.setAttribute('aria-current','step');
+            b.addEventListener('click',()=>{currentQuestionIndex=i;loadExamQuestion();});
+            nav.appendChild(b);
+        });
     }
 
     function createOptionElement(text, index, mode) {
@@ -350,6 +402,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function handlePracticeAnswer(selectedIndex) {
+        if(practiceAnswered)return;practiceAnswered=true;
         const optionsContainer = document.getElementById('practice-options');
         const options = optionsContainer.querySelectorAll('.option');
         document.getElementById('practice-hint').disabled = true;
@@ -372,11 +425,14 @@ window.addEventListener('DOMContentLoaded', () => {
         // Mostrar feedback
         const feedbackDiv = document.getElementById('practice-feedback');
         const isCorrect = selectedIndex === currentQuestion.correct;
+        const persisted=PROGRESS.record(PROGRESS.fixed(currentQuestion,selectedIndex,reviewQueue!==null?'review':'practice',hintIndex));
+        if(reviewQueue!==null){reviewDone++;if(!reviewQueue.length)practiceNextBtn.textContent='Acaba el repàs';}
         
         feedbackDiv.className = 'feedback show ' + (isCorrect ? 'correct' : 'incorrect');
         feedbackDiv.innerHTML = `
             <div class="feedback-title">${isCorrect ? 'Correcte' : 'Incorrecte'}</div>
             <div class="feedback-text">${escapeHtml(currentQuestion.explanation)}</div>
+            <div class="feedback-text">${!isCorrect?"Error afegit al quadern.":hintIndex?"Resolt amb ajuda; prova-ho després sense pistes.":"Encert registrat."} ${!persisted?"El navegador no ha pogut desar-lo permanentment.":""}</div>
         `;
         
         // Mostrar botó següent
@@ -399,6 +455,8 @@ window.addEventListener('DOMContentLoaded', () => {
         
         // Guardar la resposta
         userAnswers[currentQuestionIndex] = selectedIndex;
+        finishConfirmation=false;document.getElementById('exam-finish-note').textContent='';
+        renderExamNavigation();
     }
 
     function goToPreviousQuestion() {
@@ -413,13 +471,29 @@ window.addEventListener('DOMContentLoaded', () => {
             currentQuestionIndex++;
             loadExamQuestion();
         } else {
-            // Finalitzar l'examen
+            // Si queden omissions, confirma explícitament abans de registrar l'autoavaluació.
+            const remaining=userAnswers.filter(a=>a===null).length;
+            if(remaining&&!finishConfirmation){
+                finishConfirmation=true;
+                document.getElementById('exam-finish-note').textContent='Queden '+remaining+' preguntes sense resposta. Pots tornar-hi o prémer Finalitzar de nou.';
+                return;
+            }
             showResults();
         }
     }
 
     function showResults() {
+        if(examRecorded)return;
+        examRecorded=true;
+        const session=PROGRESS.recordExam(examQuestions,userAnswers,{block:activeBlock,level:selectedLevel,requested:requestedCount,tags:[...selectedTags]});
         showScreen(resultsScreen);
+        document.getElementById('exam-result-summary').textContent='Encerts: '+session.correct+' · Errors: '+session.wrong+' · En blanc: '+session.omitted+' · '+Math.round(100*session.correct/session.total)+' % de la puntuació.';
+        document.getElementById('exam-result-storage').textContent=PROGRESS.report().persistent?'Resultat desat al dispositiu. Els errors s’han afegit al quadern.':'No s’ha pogut desar el resultat permanentment. Exporta una còpia abans de sortir.';
+        const topics=document.getElementById('exam-topic-summary');topics.replaceChildren();
+        for(const [key,label] of Object.entries(PROGRESS.TOPICS)){
+            const a=session.questions.filter(q=>q.topic===key);if(!a.length)continue;
+            const line=document.createElement('p');line.className='activity-meta';line.textContent=label+': '+a.filter(q=>q.outcome==='correct').length+'/'+a.length+' encerts';topics.appendChild(line);
+        }
         
         // Calcular resultats
         let correctCount = 0;
@@ -441,7 +515,7 @@ window.addEventListener('DOMContentLoaded', () => {
             const isCorrect = userAnswer === question.correct;
             
             const resultItem = document.createElement('div');
-            resultItem.className = `result-item ${isCorrect ? 'correct' : 'incorrect'}`;
+            resultItem.className = `result-item ${isCorrect ? 'correct' : userAnswer===null?'omitted':'incorrect'}`;
             
             const userAnswerText = userAnswer !== null 
                 ? question.options[userAnswer] 
@@ -475,6 +549,17 @@ window.addEventListener('DOMContentLoaded', () => {
     
     // Event Listeners - afegir després de definir les funcions
     renderStartOptions();
+    document.getElementById('quiz-export').addEventListener('click',()=>PROGRESS.download());
+    PROGRESS.bindImport(document.getElementById('quiz-import'),document.getElementById('quiz-import-status'));
+    const retry=params.get('error');
+    const review=params.get('repas')==='1';
+    if(retry||review){
+        const errors=PROGRESS.read().errors;
+        const pending=review?Object.values(errors).filter(e=>e.kind==='fixed'&&e.pending).map(e=>e.key):[retry];
+        reviewQueue=pending.map(id=>allQuestions.find(q=>q.id===id)).filter(Boolean);
+        if(reviewQueue.length){reviewTotal=reviewQueue.length;reviewDone=0;currentMode='practice';showScreen(practiceScreen);loadNextPracticeQuestion();}
+        else {reviewQueue=null;document.getElementById('practice-notice').textContent='No hi ha preguntes de test disponibles per repassar.';}
+    }
     document.getElementById('practice-hint').addEventListener('click', () => {
         if (!currentQuestion || currentMode !== 'practice') return;
         const hints = getHints(currentQuestion);

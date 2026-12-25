@@ -31,8 +31,11 @@ for p, page in pages.items():
         if u.fragment and target in pages: assert u.fragment in pages[target].ids, link
         if target.name=='practica.html' and u.query:
             q=parse_qs(u.query)
-            assert q['bloc'][0] in ('energia','maquines')
-            topics.add(q['tema'][0])
-assert len(pages)==12
+            if 'bloc' in q:
+                assert q['bloc'][0] in ('energia','maquines')
+                topics.add(q['tema'][0])
+            else:
+                assert q.get('repas')==['1'] or 'error' in q
+assert len(pages)==13
 assert topics=={"transformacions d'energia","treball","potència","rendiment","palanca","pla inclinat","politja"}
 print(f"OK: {len(pages)} pàgines; tots els enllaços i els set filtres temàtics vàlids.")

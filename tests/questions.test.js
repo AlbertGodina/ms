@@ -12,9 +12,11 @@ for (const name of ['questions-maquines.js','questions-energia.js','questions.js
 const { blocks, machine, energy } = vm.runInContext('({blocks:BLOCS,machine:questionsMaquines,energy:questionsEnergia})', context);
 assert.equal(machine.length,66);
 assert.equal(energy.length,39);
+assert.equal(new Set([...machine,...energy].map(q=>q.id)).size,105);
 for (const [key, block] of Object.entries(blocks)) {
     for (const [i,q] of block.preguntes.entries()) {
         const name = key + ' #' + (i+1);
+        assert.match(q.id,/^(energia|maquines)-\d{3}$/);
         assert.equal(typeof q.question,'string',name);
         assert(['basic','mitja','avancat'].includes(q.nivell),name+' nivell');
         assert.equal(q.options.length,4,name);

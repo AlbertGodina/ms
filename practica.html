@@ -6,7 +6,7 @@
     <title>Pràctica · Física en acció</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="learning.css">
-    <link rel="stylesheet" href="activities.css">
+    <link rel="stylesheet" href="activities.css"><link rel="stylesheet" href="progress.css">
     <script defer src="offline.js"></script>
     <script>
         // Aplica el tema desat abans de pintar la pàgina (evita parpelleig)
@@ -18,7 +18,7 @@
 </head>
 <body class="quiz-page">
     <div class="container">
-        <nav class="quiz-nav" aria-label="Navegació"><a href="index.html">← Tots els temes</a><a href="generatius.html">Problemes generatius</a><a href="laboratori.html">Laboratori</a></nav>
+        <nav class="quiz-nav" aria-label="Navegació"><a href="index.html">← Tots els temes</a><a href="generatius.html">Problemes generatius</a><a href="laboratori.html">Laboratori</a><a href="progres.html">El meu progrés</a></nav>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Canvia entre tema clar i fosc">
             <span class="theme-dot" aria-hidden="true"></span>
             <span id="theme-label">Mode fosc</span>
@@ -29,7 +29,7 @@
             <header class="masthead">
                 <p class="eyebrow">Tecnologia · 3r ESO</p>
                 <h1>Practica la física</h1>
-                <p class="subtitle">Tria el contingut que vols practicar i posa’t a prova.</p>
+                <p class="subtitle">Tria el contingut que vols practicar i posa’t a prova.</p><p id="practice-notice" class="activity-meta" role="status"></p>
             </header>
 
             <section class="step">
@@ -44,7 +44,7 @@
             </section>
 
             <section class="step">
-                <h2 class="step-title"><span class="step-num">03</span>Nivell</h2><div class="level-filter" id="level-filter"></div></section><section class="step"><h2 class="step-title"><span class="step-num">04</span>Mode</h2>
+                <h2 class="step-title"><span class="step-num">03</span>Nivell</h2><div class="level-filter" id="level-filter"></div></section><section class="step"><h2 class="step-title"><span class="step-num">04</span>Autoavaluació</h2><p class="activity-meta">Nombre de preguntes</p><div id="exam-count-filter" class="level-filter" aria-label="Nombre de preguntes"></div><p class="pool-info" id="exam-size-note" aria-live="polite"></p></section><section class="step"><h2 class="step-title"><span class="step-num">05</span>Mode</h2>
                 <div class="mode-selector">
                     <button class="mode-btn" id="practice-btn">
                         <h3>Pràctica</h3>
@@ -68,7 +68,7 @@
             </div>
 
             <div class="question-container">
-                <div class="question-number">Pràctica</div>
+                <div class="question-number" id="practice-mode-label">Pràctica</div>
                 <div class="tags" id="practice-tags"></div>
                 <p class="model-note" id="practice-model"></p>
                 <h2 class="question-text" id="practice-question" tabindex="-1"></h2>
@@ -92,14 +92,14 @@
             </div>
 
             <div class="question-container">
-                <div class="question-number" id="exam-question-number">Pregunta 1 de 5</div>
+                <div class="question-number" id="exam-question-number">Pregunta 1 de 5</div><p id="exam-answer-count" class="activity-meta" aria-live="polite"></p><div id="exam-question-nav" class="exam-question-nav" aria-label="Navega per les preguntes"></div>
                 <div class="tags" id="exam-tags"></div>
                 <p class="model-note" id="exam-model"></p>
                 <h2 class="question-text" id="exam-question" tabindex="-1"></h2>
 
                 <div class="options" id="exam-options"></div>
 
-                <div class="button-group">
+                <p id="exam-finish-note" class="activity-meta" role="status"></p><div class="button-group">
                     <button class="btn btn-secondary" id="exam-prev" style="display: none;">Anterior</button>
                     <button class="btn btn-primary" id="exam-next">Següent</button>
                 </div>
@@ -111,21 +111,22 @@
             <div class="results-container">
                 <div class="results-header">
                     <p class="eyebrow">Resultats</p>
-                    <div class="score-display" id="score-display"></div>
+                    <div class="score-display" id="score-display"></div><p id="exam-result-summary" class="activity-meta"></p><p id="exam-result-storage" class="activity-meta" role="status"></p>
                 </div>
 
-                <div class="results-list" id="results-list"></div>
+                <div class="exam-topic-summary" id="exam-topic-summary"></div><div class="activity-actions"><a class="btn" href="progres.html#historial">Veure historial</a><a class="btn btn-primary" href="progres.html#quadern">Obrir el quadern d'errors</a></div><div class="results-list" id="results-list"></div>
 
                 <div class="button-group">
                     <button class="btn btn-primary" id="restart-btn">Tornar a la pràctica</button>
                 </div>
             </div>
         </div>
-    <p class="quiz-offline"><a href="offline.html">Treballa sense connexió</a></p></div>
+    <p class="quiz-offline"><a href="progres.html">El meu progrés</a> · <button type="button" class="text-button" id="quiz-export">Descarrega una còpia del progrés</button> · <a href="offline.html">Treballa sense connexió</a></p><details class="backup-inline"><summary>Importa una còpia de progrés</summary><label for="quiz-import">Fitxer JSON </label><input id="quiz-import" type="file" accept=".json,application/json"><p id="quiz-import-status" role="status"></p></details></div>
 
     <script src="questions-maquines.js"></script>
     <script src="questions-energia.js"></script>
     <script src="questions.js"></script>
+    <script src="progress.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

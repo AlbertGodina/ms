@@ -1,5 +1,5 @@
 // Versió del paquet complet; canvia-la en cada actualització publicada.
-const VERSION = "2026-12-25-f3-f4-v1";
+const VERSION = "2026-12-25-f5-v1";
 const PREFIX = "fisica-en-accio-" + new URL(self.registration.scope).pathname + "-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -16,6 +16,10 @@ const PRECACHE = [
   "offline.html",
   "offline.js",
   "practica.html",
+  "progres.html",
+  "progres-ui.js",
+  "progress.js",
+  "progress.css",
   "questions-energia.js",
   "questions-maquines.js",
   "questions.js",

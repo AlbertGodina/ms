@@ -6,14 +6,16 @@
   for(const [key,label] of Object.entries(G.LEVELS))level.add(new Option(label,key));
   if(Object.prototype.hasOwnProperty.call(G.TOPICS,params.get("tema")))topic.value=params.get("tema");
   if(Object.prototype.hasOwnProperty.call(G.LEVELS,params.get("nivell")))level.value=params.get("nivell");
-  let q,hi=0,finished=false,solved=0,total=0;
+  let q,hi=0,finished=false,solved=0,total=0,hadWrong=false;
+  const values=()=>q.fields.map((f,i)=>el("answer-"+i).value);
+  function record(outcome){return PROGRESS.record(PROGRESS.generated(q,outcome,values(),hi));}
   function text(tag,value,cls){const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n;}
   function finish(){finished=true;["gen-check","gen-hint","gen-reveal"].forEach(id=>el(id).disabled=true);fields.querySelectorAll("input,select").forEach(n=>n.disabled=true);}
   function count(){el("gen-count").textContent=solved+" resolts de "+total+" generats";}
   function load(){
    const previous=q?.prompt;let repeat=0;
    do{q=G.generate(topic.value,level.value);}while(q.prompt===previous&&++repeat<6);
-   hi=0;finished=false;total++;count();
+   hi=0;finished=false;hadWrong=false;total++;count();
    el("gen-title").textContent=q.prompt;el("gen-difficulty").textContent=G.LEVELS[q.level];
    el("gen-theory").href="teoria/"+topic.value+".html";
    fields.replaceChildren();hintList.replaceChildren();solution.replaceChildren();solution.hidden=true;status.textContent="";status.className="activity-status";
@@ -38,11 +40,23 @@
       fb.textContent=!valid?"Introdueix una resposta vàlida.":ok?"Correcte":"Revisa el càlcul o demana una pista.";
       fb.className="field-feedback "+(ok?"good":"error");input.setAttribute("aria-invalid",String(!ok));
     });
-    if(correct===q.fields.length){solved++;count();status.textContent="Molt bé! Has resolt l'exercici.";status.className="activity-status good";finish();showSolution();}
-    else {status.textContent=invalid?"Completa totes les respostes.":correct+" de "+q.fields.length+" respostes correctes. Pots tornar-ho a provar.";status.className="activity-status error";}
+    if(correct===q.fields.length){
+      const assisted=hadWrong||hi>0;
+      const saved=record(assisted?"guided":"correct");
+      solved++;count();status.textContent=assisted?"Molt bé! Has resolt l'exercici amb ajuda. Prova-ne un de similar sense pistes.":"Molt bé! Has resolt l'exercici sense ajuda.";
+      if(!saved)status.textContent+=" El navegador no ha pogut desar-lo permanentment.";
+      status.className="activity-status good";finish();showSolution();
+    }
+    else {
+      if(!invalid&&!hadWrong){hadWrong=true;record("wrong");}
+      status.textContent=invalid?"Completa totes les respostes.":correct+" de "+q.fields.length+" respostes correctes. Pots tornar-ho a provar. Error registrat al quadern.";
+      status.className="activity-status error";
+    }
   });
   el("gen-hint").addEventListener("click",()=>{if(finished||hi>=q.hints.length)return;hintList.append(text("li",q.hints[hi++]));el("gen-hint").textContent=hi===q.hints.length?"Has vist totes les pistes":"Pista següent";el("gen-hint").disabled=hi===q.hints.length;});
-  el("gen-reveal").addEventListener("click",()=>{if(!finished){finish();status.textContent="Revisa la resolució i genera un exercici similar.";showSolution();}});
+  el("gen-reveal").addEventListener("click",()=>{if(!finished){if(!hadWrong)record("revealed");finish();status.textContent="Revisa la resolució i genera un exercici similar. Concepte pendent al quadern.";showSolution();}});
+  el("gen-export").addEventListener("click",()=>PROGRESS.download());
+  PROGRESS.bindImport(el("gen-import"),el("gen-import-status"));
   el("gen-new").addEventListener("click",load);topic.addEventListener("change",load);level.addEventListener("change",load);load();
  });
 })();

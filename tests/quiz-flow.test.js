@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 
-function runFlow(search, expectedTopic, expectedBlock) {
+function runFlow(search, expectedTopic, expectedBlock, extended=false) {
     class Element {
         constructor(tag='div') {
             this.tagName = tag;
@@ -49,8 +49,9 @@ function runFlow(search, expectedTopic, expectedBlock) {
         querySelector:()=>progress,
         querySelectorAll:()=>screenIds.map(get)
     };
-    const context=vm.createContext({window,document,URLSearchParams,console:{log:()=>{}},localStorage:{setItem:()=>{}}});
-    for(const file of ['questions-maquines.js','questions-energia.js','questions.js','script.js']) {
+    const storage=new Map();
+    const context=vm.createContext({window,document,URLSearchParams,console:{log:()=>{}},localStorage:{setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)||null,removeItem:k=>storage.delete(k)}});
+    for(const file of ['questions-maquines.js','questions-energia.js','questions.js','progress.js','script.js']) {
         vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
     }
     init();
@@ -79,16 +80,28 @@ function runFlow(search, expectedTopic, expectedBlock) {
     assert.equal(get('practice-options').children.length,4);
     get('practice-back').click();
     assert.equal(get('level-filter').children.length,4);
+    if(extended)get('exam-count-filter').children[3].click();
     get('exam-btn').click();
     assert(get('exam-screen').classList.contains('active'));
     const count=Number(get('exam-question-number').textContent.split(' de ')[1]);
-    assert(count>=1&&count<=5);
+    assert(count>=1&&count<=(extended?20:5));
+    if(extended){
+        assert.equal(count,20);
+        get('exam-question-nav').children[19].click();
+        get('exam-next').click();assert(get('exam-screen').classList.contains('active'));
+        assert.match(get('exam-finish-note').textContent,/20 preguntes/);
+        get('exam-next').click();assert(get('results-screen').classList.contains('active'));
+        const d=vm.runInContext('PROGRESS.read()',context);assert.equal(d.sessions[0].omitted,20);
+        get('exam-next').click();assert.equal(vm.runInContext('PROGRESS.read().sessions.length',context),1);
+        return;
+    }
     for(let i=0;i<count;i++){
         get('exam-options').children[0].click();
         get('exam-next').click();
     }
     assert(get('results-screen').classList.contains('active'));
     assert.equal(get('results-list').children.length,count);
+    const data=vm.runInContext('PROGRESS.read()',context);assert.equal(data.sessions.length,1);assert.equal(data.sessions[0].total,count);
     assert(get('results-list').children.every(e=>e.children[0].children.length===1));
 }
 for(const [bloc,tema] of [
@@ -97,4 +110,5 @@ for(const [bloc,tema] of [
     ['maquines','pla inclinat'],['maquines','politja']
 ]) runFlow('?'+new URLSearchParams({bloc,tema}),tema,bloc);
 runFlow('?bloc=invalid&tema=invalid',null,'maquines');
+runFlow('?bloc=maquines',null,'maquines',true);
 console.log('OK: set filtres, pràctica, autoavaluació, resultats, enllaços a teoria i paràmetres no vàlids.');

@@ -25,20 +25,21 @@ function testUI(sourceGen,sourceLab,G,LAB,assert){
  let q;
  const a=mock(),gen={...G,generate:(...args)=>{q=G.generate(...args);return q;}};
  const k1=["document","Option","location","URLSearchParams"];
- Function("GENERATORS",...k1,sourceGen)(gen,...k1.map(k=>a[k]));a.ready.forEach(fn=>fn());
+ const attempts=[], P={generated:(q,outcome)=>({q,outcome}),record:a=>{attempts.push(a);return true;},download(){},bindImport(){}};
+ Function("GENERATORS","PROGRESS",...k1,sourceGen)(gen,P,...k1.map(k=>a[k]));a.ready.forEach(fn=>fn());
  assert(a.get("gen-title").textContent===q.prompt,"inici problema");
  for(let i=0;i<3;i++)a.get("gen-hint").fire("click");
  assert(a.get("gen-hints").children.length===3&&a.get("gen-hint").disabled,"tres pistes");
  q.fields.forEach((f,i)=>{a.get("answer-"+i).value=f.options?String(f.answer):f.answer.toFixed(2);});
  a.get("gen-form").fire("submit");
- assert(a.get("gen-check").disabled&&!a.get("gen-solution").hidden,"resolució correcta");
+ assert(a.get("gen-check").disabled&&!a.get("gen-solution").hidden,"resolució correcta");assert.equal(attempts.at(-1).outcome,"guided");
  a.get("gen-new").fire("click");assert(!a.get("gen-check").disabled&&a.get("gen-hints").children.length===0,"nou problema");
  a.get("gen-topic").value="pla-inclinat";a.get("gen-topic").fire("change");
  a.get("gen-level").value="avancat";a.get("gen-level").fire("change");
  assert(q.topic==="pla-inclinat"&&q.fields.length===3,"tema i nivell");
  // Dynamic fields with the same id replace their older nodes.
  a.get("gen-form").fire("submit");assert(!a.get("gen-check").disabled,"resposta buida");
- a.get("gen-reveal").fire("click");assert(a.get("gen-check").disabled,"mostra resolució");
+ a.get("gen-reveal").fire("click");assert(a.get("gen-check").disabled,"mostra resolució");assert.equal(attempts.at(-1).outcome,"revealed");
  const b=mock(),k2=["document","Option","location","URLSearchParams","window","MutationObserver","getComputedStyle"];
  Function("LAB",...k2,sourceLab)(LAB,...k2.map(k=>b[k]));b.ready.forEach(fn=>fn());
  for(const key of Object.keys(LAB.models)){

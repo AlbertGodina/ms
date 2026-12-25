@@ -12,7 +12,7 @@ El projecte és una web estàtica: GitHub Pages serveix l'HTML, el CSS i el Java
    python3 -m http.server 8000
    ```
 
-4. Visita http://localhost:8000 i comprova la portada, els set mòduls, els enllaços a la pràctica, el tema fosc i les dues modalitats de qüestionari.
+4. Visita http://localhost:8000 i comprova la portada, els set mòduls, els enllaços a la pràctica, el tema fosc les dues modalitats de qüestionari i El meu progrés.
 5. Executa les proves descrites al README si tens Node.js i Python instal·lats.
 6. Revisa els canvis en un pull request. Quan estiguis satisfet, integra'ls a `main`.
 
@@ -29,6 +29,8 @@ Els enllaços del Classroom poden apuntar directament, per exemple, a:
 
 - `teoria/palanca.html`
 - `practica.html?bloc=maquines&tema=palanca`
+
+Conserva els identificadors estables del banc quan editis una pregunta. El quadern d’errors depèn d’aquests identificadors.
 
 Mantén les rutes relatives perquè funcionin tant en local com en GitHub Pages.
 
