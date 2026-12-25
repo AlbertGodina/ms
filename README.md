@@ -1,91 +1,68 @@
-# Màquines simple, física en acció 
+# Física en acció — Energia i màquines simples
 
-Aplicació web educativa per generar exercicis aleatoris de Tecnologia i Digitalització per a 3r d'ESO.
+Recurs d'aprenentatge autònom i ampliació de Tecnologia i Digitalització per a 3r d'ESO. Sense registre ni instal·lació.
 
 ## Contingut
 
-L'aplicació té dos blocs d'exercicis independents:
-- **Màquines simples** (66 preguntes): palanques (amb els tres graus), plans inclinats, politges i polispasts (`questions-maquines.js`)
-- **Treball, potència i rendiment** (39 preguntes): transformacions d'energia, treball, potència i rendiment (`questions-energia.js`)
+- `index.html`: portada.
+- `teoria/`: set mòduls (energia, treball, potència, rendiment, palanques, pla inclinat i politges).
+- `practica.html`: 105 exercicis autocorrectius classificats en tres nivells; pràctica amb pistes i autoavaluació configurable de 5, 10, 15 o 20 preguntes (segons la disponibilitat), navegació lliure i retroacció final.
+- `generatius.html`: 21 plantilles (una per tema i nivell), dades variables, respostes numèriques o conceptuals, tres pistes i resolució. S'accepten decimals amb coma o punt i arrodoniment a dues decimals.
+- `laboratori.html`: cinc simulacions (palanca, pla inclinat amb fregament, politges, rendiment i comparació de potències).
+- `progres.html`: resum per tema, historial de sessions, quadern d’errors i còpies JSON.
+- `progress.js`, `progres-ui.js` i `progress.css`: seguiment local i interfície de progrés.
+- `offline.html`: ús sense connexió i descàrrega del web complet.
+- `questions-*.js`, `questions.js` i `script.js`: banc original i lògica del test.
+- `generators.js`, `generatius.js`, `lab-models.js` i `lab.js`: models deterministes a partir de les dades de cada exercici i controls interactius.
+- `styles.css`, `learning.css`, `activities.css` i `theme.js`: estils i tema compartit.
 
-Cada pregunta porta **etiquetes (tags)** que indiquen de què va (tema i tipus de càlcul). Es mostren sobre la pregunta i es poden usar com a filtre a la pantalla d'inici.
-- Tots els conceptes es presenten en **escenaris propers als alumnes de 14-15 anys**
+Cada mòdul enllaça a la pràctica, als problemes generatius i al laboratori pertinent (quan existeix). Exemples:
+- `practica.html?bloc=maquines&tema=palanca&nivell=mitja`
+- `generatius.html?tema=palanca&nivell=avancat`
+- `laboratori.html?lab=pla-inclinat`
 
-## Aspecte
+## Ús sense connexió
 
-Disseny minimalista, sense imatges ni emoticones, amb tema clar i fosc. Segueix el tema del dispositiu i es pot canviar amb el botó de dalt a la dreta; l'elecció es recorda al navegador.
+- **Navegador**: en una adreça HTTPS o localhost, el service worker desa totes les pàgines i fitxers locals. Espera "Preparat per treballar sense connexió". Les visites posteriors a la mateixa adreça funcionen quan no hi ha Internet, sempre que el navegador conservi la memòria cau. Si cal, prepara de nou el web amb connexió.
+- **ZIP**: descarrega `fisica-en-accio-offline.zip`, descomprimeix-lo i obre `index.html`. No cal servidor. Tots els càlculs i les simulacions s'executen al navegador. No s'inclou el ZIP dins de si mateix.
+- No hi ha dependències externes necessàries. L'estadística GoatCounter original només es carrega a la portada allotjada amb HTTPS i connexió; el ZIP local no l'executa.
 
-## Modes de joc
+**Manteniment**: quan canviï un fitxer del web, actualitza `VERSION` i, si cal, `PRECACHE` a `sw.js`; regenera el ZIP amb `python3 tools/build_offline.py` i publica tots els canvis junts. Això evita barrejar versions de teoria i scripts. No eliminis el ZIP de la publicació perquè forma part del paquet precachejat.
 
-### Mode Pràctica
-- Una pregunta a la vegada
-- Feedback immediat després de respondre
-- Explicació detallada de la resposta correcta
-- Perfecte per aprendre i practicar
+## Convencions científiques
 
-### Mode Examen
-- 5 preguntes aleatòries
-- Sense feedback fins al final
-- Resultats i explicacions al finalitzar
-- Ideal per avaluar coneixements
+- g = 10 m/s² com a aproximació didàctica; kg per massa, N per força, J per energia i treball, W per potència.
+- Màquines ideals en els càlculs si no s'indica fregament. Plans inclinats de pendent constant i moviment uniforme.
+- En polispasts ideals AM = nombre de trams sustentadors verticals; AM = 2n només en muntatges amb dos trams per politja mòbil.
+- El treball útil d'una màquina ideal és igual al d'entrada. La dissipació no és destrucció d'energia.
 
-## Estructura del projecte
+## Proves i desenvolupament
 
-```
-fisica-en-accio/
-├── index.html # Pàgina principal
-├── styles.css # Estils i disseny
-├── questions-maquines.js # Preguntes de màquines simples
-├── questions-energia.js # Preguntes de treball, potència i rendiment
-├── questions.js # Configuració dels blocs i funcions auxiliars
-├── script.js # Lògica de l'aplicació
-└── README.md # Aquest fitxer
-```
-
-## Personalització
-
-### Afegir noves preguntes
-
-Obre `questions-maquines.js` o `questions-energia.js` (segons el bloc) i afegeix noves preguntes seguint aquest format:
-
-```javascript
-{
-    question: "Text de la pregunta?",
-    options: [
-        "Opció A",
-        "Opció B",
-        "Opció C",
-        "Opció D"
-    ],
-    correct: 0, // Índex de la resposta correcta (0-3)
-    tags: ["palanca", "força"], // el primer és el tema; la resta, el tipus de càlcul
-    explanation: "Explicació de per què aquesta és la resposta correcta."
-}
+```sh
+python3 -m http.server 8000
+node tests/questions.test.js
+node tests/quiz-flow.test.js
+node tests/progress.test.js
+node tests/activities.test.js
+node tests/ui-activities.test.js
+node tests/offline.test.js
+python3 tests/links_test.py
 ```
 
-Els temes de cada bloc es defineixen a `BLOCS` (`questions.js`); qualsevol altra etiqueta apareix al filtre com a «Tipus de càlcul».
+Per comprovar el mode fora de línia en un navegador: obre http://localhost:8000/offline.html, espera la confirmació, activa el mode Offline a les eines de desenvolupador i refresca la portada, un enllaç de teoria que no havies visitat i els problemes i laboratoris; prova també la còpia ZIP descomprimida.
 
-### Modificar el nombre de preguntes del mode examen
+## Autoavaluació, historial i quadern d'errors
 
-Al fitxer `script.js`, a `startExamMode`, canvia el 5 de `getRandomQuestions(5, getPool())` pel número que vulguis (i el text del botó a `updatePoolInfo`).
+L'autoavaluació és formativa: les respostes es troben al codi. No és una eina d'examen qualificable ni de seguiment del professorat. El progrés es desa al navegador, sense comptes ni enviament de respostes al servidor, mitjançant localStorage. No s'hi introdueixen noms. Es conserven els últims 4.000 intents, 200 autoavaluacions i el quadern.
 
-## Per a professors
+- Els encerts amb pistes (o després d'un error en el mateix problema generatiu) es registren com a resolts amb ajuda.
+- Els errors de test es recuperen amb l'identificador estable de cada pregunta. Els generatius es revisen amb una nova variant del mateix tema i nivell. Només un encert sense ajuda tanca l'error.
+- Les omissions de l'autoavaluació compten en la nota però no es registren com a errors.
+- Les còpies JSON s'importen combinant-les amb el progrés existent. Es poden eliminar les dades locals amb confirmació.
+- El progrés és propi del navegador, perfil i origen. Per tenir-lo compartit entre pàgines sense connexió, és preferible fer servir la memòria cau del web publicat o un servidor local. En obrir el ZIP per file://, alguns navegadors aïllen les dades per pàgina; exporta/importa còpies JSON per traslladar-les.
 
-Aquest material és ideal per:
-- Reforç de conceptes a classe
-- Deures interactius
-- Preparació d'exàmens
-- Avaluació formativa
-- Aprenentatge autònom dels alumnes
+No es modifica ni es reordena l'identificador de les preguntes existents quan s'editen els bancs.
 
 ## Llicència
 
-Aquest projecte és de lliure ús educatiu. Pots modificar-lo i adaptar-lo a les teves necessitats!
-
-## Contribucions
-
-Si vols afegir més preguntes o millorar l'aplicació:
-1. Fes un fork del repositori
-2. Crea les teves modificacions
-3. Envia un pull request
-
+Projecte de lliure ús educatiu, d'acord amb la intenció de l'autor expressada al README original. No s'ha assignat una llicència formal nova.

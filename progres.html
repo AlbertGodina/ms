@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El meu progrés · Física en acció</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="learning.css"><link rel="stylesheet" href="activities.css"><link rel="stylesheet" href="progress.css">
+  <script src="theme.js"></script><script defer src="offline.js"></script>
+</head>
+<body class="learning">
+<a class="skip-link" href="#main">Salta al contingut</a>
+<div class="container learning-container">
+  <nav class="site-nav" aria-label="Navegació principal"><a class="site-brand" href="index.html">Física en acció</a><div class="nav-links"><a href="index.html">Aprèn</a><a href="practica.html">Test</a><a href="generatius.html">Problemes</a><a href="laboratori.html">Laboratori</a><a href="progres.html" aria-current="page">Progrés</a><button type="button" class="theme-switch" id="theme-toggle" aria-label="Canvia de tema"><span class="theme-dot" aria-hidden="true"></span><span id="theme-label">Mode fosc</span></button></div></nav>
+  <main id="main">
+    <header class="activity-header progress-header"><p class="eyebrow">Aprenentatge autònom</p><h1>El meu progrés</h1><p class="lead">Consulta com aprens, revisa els errors i torna a practicar sense pistes.</p><p class="activity-meta" id="storage-notice" role="status"></p><nav class="progress-subnav" aria-label="Apartats del progrés"><a href="#resum">Resum</a><a href="#historial">Historial</a><a href="#quadern">Quadern d'errors</a></nav></header>
+    <section id="resum" class="progress-section" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Resum</h2>
+      <div class="progress-metrics" id="progress-metrics"></div>
+      <div class="activity-card"><div class="progress-heading"><h3>Progrés per tema</h3><span class="activity-meta">Encerts sense ajuda</span></div><div id="topic-progress" class="topic-progress"></div><p class="activity-meta">Percentatge sobre els intents registrats, excloses les omissions. Cada intent es compta en el seu tema principal.</p><div class="progress-legend"><span><i class="legend-dot independent"></i> Encert sense ajuda</span><span><i class="legend-dot assisted"></i> Resolt amb ajuda</span><span><i class="legend-dot missed"></i> Error o resolució consultada</span></div></div>
+    </section>
+    <section id="historial" class="progress-section" aria-labelledby="history-heading">
+      <div class="progress-heading"><h2 id="history-heading">Historial d'autoavaluacions</h2><a class="text-link" href="practica.html">Nova autoavaluació →</a></div>
+      <p class="activity-meta">Consulta els resultats i obre una sessió per revisar les respostes. La nota inclou les preguntes en blanc.</p>
+      <div id="history-list" class="history-list"></div>
+      <div class="activity-actions"><button type="button" class="btn" id="history-more" hidden>Mostra més resultats</button></div>
+      <details class="activity-card"><summary>Activitat recent de pràctica i problemes</summary><div id="recent-activity"></div></details>
+    </section>
+    <section id="quadern" class="progress-section" aria-labelledby="notebook-heading">
+      <div class="progress-heading"><h2 id="notebook-heading">Quadern d'errors</h2><span class="activity-meta" id="error-count"></span></div>
+      <p>Els errors es mantenen pendents fins que resolguis una pregunta o un problema equivalent sense ajuda. Les omissions de l'autoavaluació no es registren com a errors.</p>
+      <div class="activity-actions"><a class="btn btn-primary" id="review-all" href="practica.html?repas=1">Repassa tots els errors de test pendents</a></div>
+      <div class="activity-card notebook-filter"><div class="activity-selects"><label for="error-status">Estat<select id="error-status"><option value="pending">Pendents</option><option value="all">Tots</option><option value="resolved">Corregits</option></select></label><label for="error-topic">Tema<select id="error-topic"><option value="all">Tots els temes</option></select></label></div><label for="error-kind">Tipus<select id="error-kind"><option value="all">Totes les activitats</option><option value="fixed">Test</option><option value="generated">Problema generatiu</option></select></label></div>
+      <div id="error-list" class="error-list" aria-live="polite"></div>
+    </section>
+    <section class="activity-card data-panel" aria-labelledby="data-heading">
+      <h2 id="data-heading">Les meves dades</h2><p>No cal identificar-se: l'historial es desa només al navegador. Si neteges les dades del navegador o canvies de dispositiu, pots perdre el progrés. Descarrega una còpia i importa-la per combinar-la amb la que ja tens.</p>
+      <div class="activity-actions"><button class="btn btn-primary" id="progress-export" type="button">Descarrega una còpia JSON</button><button class="btn" id="progress-reset" type="button">Esborra el meu progrés</button></div>
+      <label class="backup-label" for="progress-import">Importa i combina una còpia JSON</label><input id="progress-import" type="file" accept=".json,application/json"><p id="data-status" class="activity-meta" role="status"></p>
+      <p class="activity-meta">Es conserven fins als últims 4.000 intents i 200 autoavaluacions, més el quadern d'errors. Utilitza el mode sense connexió del navegador per mantenir un mateix historial. Amb el ZIP obert com a fitxers locals, alguns navegadors poden separar l'emmagatzematge de cada pàgina; en aquest cas exporta des de la pràctica o els problemes i combina les còpies aquí, o utilitza un servidor local sense Internet.</p>
+    </section>
+  </main>
+  <footer class="learning-footer"><span>Tecnologia i Digitalització · 3r d'ESO</span><a href="offline.html">Treballa sense connexió</a></footer>
+</div>
+<script src="questions-maquines.js"></script><script src="questions-energia.js"></script><script src="questions.js"></script><script src="progress.js"></script><script src="progres-ui.js"></script>
+</body></html>
