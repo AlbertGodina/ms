@@ -1,136 +1,37 @@
-# Guia pas a pas: Com pujar el projecte a GitHub
+# Manteniment a GitHub i GitHub Pages
 
-## Pas 1: Crear un compte de GitHub (si no en tens)
+El projecte és una web estàtica: GitHub Pages serveix l'HTML, el CSS i el JavaScript sense cap compilació.
 
-1. Ves a [github.com](https://github.com)
-2. Clica "Sign up" i segueix els passos
-3. Verifica el teu correu electrònic
+## Provar una modificació sense afectar l'alumnat
 
-## Pas 2: Crear un nou repositori
+1. Treballa en una branca diferent de `main`.
+2. Clona el repositori o descarrega el ZIP de la branca al teu ordinador.
+3. Entra a la carpeta i obre un servidor local:
 
-1. Un cop hagis iniciat sessió a GitHub, clica el botó **"+"** a la part superior dreta
-2. Selecciona **"New repository"**
-3. Omple els camps:
-   - **Repository name**: `fisica-en-accio` (o el nom que vulguis)
-   - **Description**: "Exercicis interactius de física per a 3r ESO"
-   - Deixa-ho com a **Public**
-   - **NO marquis** cap de les opcions (README, .gitignore, license)
-4. Clica **"Create repository"**
+   ```sh
+   python3 -m http.server 8000
+   ```
 
-## Pas 3: Pujar els fitxers
+4. Visita http://localhost:8000 i comprova la portada, els set mòduls, els enllaços a la pràctica, el tema fosc i les dues modalitats de qüestionari.
+5. Executa les proves descrites al README si tens Node.js i Python instal·lats.
+6. Revisa els canvis en un pull request. Quan estiguis satisfet, integra'ls a `main`.
 
-Hi ha dues maneres de fer-ho:
+Si GitHub Pages es publica des de `main`, la branca de treball i el pull request no canvien la web pública fins que es fusionen.
 
-### Opció A: Des de la interfície web (MÉS FÀCIL)
+## Afegir o editar continguts
 
-1. A la pàgina del teu nou repositori, clica **"uploading an existing file"**
-2. Arrossega tots aquests fitxers a la zona de càrrega:
-   - `index.html`
-   - `styles.css`
-   - `questions.js`
-   - `script.js`
-   - `README.md`
-   - `.gitignore`
-3. A la part inferior, escriu "Primera versió" al camp de commit
-4. Clica **"Commit changes"**
+- La portada és `index.html`.
+- Les lliçons HTML són a `teoria/`.
+- La pràctica és `practica.html`; els bancs són `questions-maquines.js` i `questions-energia.js`.
+- Els estils compartits són `styles.css` i `learning.css`.
 
-### Opció B: Des de la línia de comandes (si saps utilitzar-la)
+Els enllaços del Classroom poden apuntar directament, per exemple, a:
 
-```bash
-# 1. Navega a la carpeta on has descarregat els fitxers
-cd fisica-en-accio
+- `teoria/palanca.html`
+- `practica.html?bloc=maquines&tema=palanca`
 
-# 2. Inicialitza Git
-git init
+Mantén les rutes relatives perquè funcionin tant en local com en GitHub Pages.
 
-# 3. Afegeix tots els fitxers
-git add .
+## Publicació
 
-# 4. Fes el primer commit
-git commit -m "Primera versió de l'aplicació"
-
-# 5. Afegeix el repositori remot (canvia [usuari] pel teu nom d'usuari)
-git remote add origin https://github.com/[usuari]/fisica-en-accio.git
-
-# 6. Puja els fitxers
-git branch -M main
-git push -u origin main
-```
-
-## Pas 4: Activar GitHub Pages
-
-1. Al teu repositori, clica la pestanya **"Settings"** (a la part superior)
-2. Al menú lateral esquerre, clica **"Pages"** (sota la secció "Code and automation")
-3. A la secció **"Source"**, selecciona:
-   - Branch: **main**
-   - Folder: **/ (root)**
-4. Clica **"Save"**
-5. Espera uns 2-3 minuts
-6. Refresca la pàgina i veuràs un missatge verd que diu:
-   > "Your site is published at https://[usuari].github.io/fisica-en-accio/"
-
-## Pas 5: Provar l'aplicació
-
-1. Clica l'enllaç que apareix a GitHub Pages
-2. Si no funciona immediatament, espera uns minuts més i torna-ho a provar
-3. **Ja està!** La teva aplicació està en línia! 
-
-## Com actualitzar l'aplicació després
-
-### Opció A: Des de la interfície web
-
-1. Al repositori, clica sobre el fitxer que vols modificar
-2. Clica la icona del llapis (Edit this file)
-3. Fes els canvis
-4. Baixa fins a "Commit changes"
-5. Escriu què has canviat i clica "Commit changes"
-6. Espera 1-2 minuts i els canvis es veuran a la web
-
-### Opció B: Des de la línia de comandes
-
-```bash
-# 1. Fes els canvis als fitxers locals
-
-# 2. Afegeix els canvis
-git add .
-
-# 3. Fes un commit amb un missatge descriptiu
-git commit -m "Afegides 5 preguntes noves sobre energia"
-
-# 4. Puja els canvis
-git push
-```
-
-## Consells útils
-
-- **Fes commits freqüents**: Cada vegada que facis un canvi important, fes un commit
-- **Escriu missatges clars**: Explica què has canviat en cada commit
-- **Prova localment primer**: Obre `index.html` al navegador abans de pujar canvis
-- **Comparteix l'enllaç**: Dóna l'enllaç de GitHub Pages als teus alumnes
-
-## Problemes comuns
-
-### La pàgina no es mostra
-- Espera 5-10 minuts després d'activar GitHub Pages
-- Comprova que has seleccionat la branca correcta (main)
-- Assegura't que el fitxer es diu exactament `index.html`
-
-### Els canvis no es veuen
-- Refresca la pàgina amb Ctrl+F5 (Windows) o Cmd+Shift+R (Mac)
-- Esborra la caché del navegador
-- Espera uns minuts perquè GitHub actualitzi
-
-### No puc pujar fitxers
-- Comprova que has verificat el teu correu electrònic a GitHub
-- Assegura't que el repositori és teu
-- Prova amb un navegador diferent
-
-## Vols aprendre més sobre Git?
-
-- [Tutorial oficial de GitHub](https://docs.github.com/en/get-started)
-- [Git - la guia senzilla](https://rogerdudler.github.io/git-guide/index.ca.html)
-- [Aprèn Git amb GitHub Desktop](https://desktop.github.com/)
-
----
-
-Si tens qualsevol problema, busca a Google l'error específic o pregunta a un company que conegui Git/GitHub!
+A la configuració de GitHub Pages, una web estàtica com aquesta normalment es publica des de `main` i la carpeta arrel. No canviïs la configuració de la publicació durant una prova d'una branca. Després d'integrar els canvis, comprova el desplegament i actualitza la pàgina si tens una còpia anterior a la memòria cau.

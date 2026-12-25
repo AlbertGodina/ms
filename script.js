@@ -43,6 +43,37 @@ window.addEventListener('DOMContentLoaded', () => {
     // Bloc d'exercicis i etiquetes (tags) seleccionades
     let activeBlock = 'maquines';
     let selectedTags = new Set();
+    const topicPages = {
+        "transformacions d'energia": 'energia', treball: 'treball',
+        'potència': 'potencia', rendiment: 'rendiment', palanca: 'palanca',
+        'pla inclinat': 'pla-inclinat', politja: 'politges'
+    };
+
+    // Deep links from the theory pages preselect a valid topic; invalid
+    // query-string values are ignored.
+    const params = new URLSearchParams(window.location.search);
+    if (Object.prototype.hasOwnProperty.call(BLOCS, params.get('bloc'))) {
+        activeBlock = params.get('bloc');
+    }
+    const topic = params.get('tema');
+    if (BLOCS[activeBlock].temes.includes(topic)) selectedTags.add(topic);
+
+    function modelNote(q) {
+        const tags = q.tags;
+        if (tags.includes('politja')) return 'Model ideal: corda i politges sense massa ni fregament; els trams sustentadors són verticals i el moviment és uniforme.';
+        if (tags.includes('pla inclinat')) return 'Model ideal: pendent constant, sense fregament i força paral·lela al pla, a velocitat constant.';
+        if (tags.includes('palanca')) return 'Model ideal: barra rígida, massa negligible, forces perpendiculars i equilibri de moments.';
+        return '';
+    }
+    function renderTheoryLink(container, q) {
+        container.replaceChildren();
+        const key = BLOCS[activeBlock].temes.find(t => q.tags.includes(t));
+        if (!key || !topicPages[key]) return;
+        const link = document.createElement('a');
+        link.href = 'teoria/' + topicPages[key] + '.html';
+        link.textContent = 'Consulta la teoria: ' + key;
+        container.appendChild(link);
+    }
 
     function escapeHtml(text) {
         return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -113,6 +144,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 const chip = document.createElement('button');
                 chip.className = 'chip' + (selectedTags.has(t) ? ' active' : '');
                 chip.textContent = `${t} (${counts[t]})`;
+                chip.setAttribute('aria-pressed', String(selectedTags.has(t)));
                 chip.addEventListener('click', () => {
                     if (selectedTags.has(t)) selectedTags.delete(t); else selectedTags.add(t);
                     renderStartOptions(false);
@@ -132,7 +164,7 @@ window.addEventListener('DOMContentLoaded', () => {
             ? `Sortiran preguntes de tot el bloc (${pool.length}). Tria etiquetes per centrar-te en un tema.`
             : `${pool.length} preguntes amb les etiquetes triades.`;
         const nExam = Math.min(5, pool.length);
-        document.getElementById('exam-desc').textContent = `${nExam} preguntes sense feedback fins al final`;
+        document.getElementById('exam-desc').textContent = `${nExam} preguntes amb retroacció al final`;
         practiceBtnStart.disabled = pool.length === 0;
         examBtnStart.disabled = pool.length === 0;
     }
@@ -178,10 +210,13 @@ window.addEventListener('DOMContentLoaded', () => {
     function loadNextPracticeQuestion() {
         // Obtenir una pregunta aleatòria
         currentQuestion = getRandomQuestions(1, getPool())[0];
+        document.getElementById('practice-model').textContent = modelNote(currentQuestion);
+        renderTheoryLink(document.getElementById('practice-theory'), currentQuestion);
         renderTags('practice-tags', currentQuestion.tags);
         
         // Actualitzar la pregunta
         document.getElementById('practice-question').textContent = currentQuestion.question;
+        document.getElementById('practice-question').focus();
         
         // Crear les opcions
         const optionsContainer = document.getElementById('practice-options');
@@ -207,9 +242,11 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById('exam-question-number').textContent = 
             `Pregunta ${currentQuestionIndex + 1} de ${examQuestions.length}`;
         renderTags('exam-tags', question.tags);
+        document.getElementById('exam-model').textContent = modelNote(question);
         
         // Actualitzar pregunta
         document.getElementById('exam-question').textContent = question.question;
+        document.getElementById('exam-question').focus();
         
         // Crear opcions
         const optionsContainer = document.getElementById('exam-options');
@@ -221,6 +258,7 @@ window.addEventListener('DOMContentLoaded', () => {
             // Si ja hi ha una resposta guardada, marcar-la
             if (userAnswers[currentQuestionIndex] === index) {
                 optionElement.classList.add('selected');
+                optionElement.setAttribute('aria-pressed', 'true');
             }
             
             optionsContainer.appendChild(optionElement);
@@ -236,14 +274,16 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function createOptionElement(text, index, mode) {
-        const optionDiv = document.createElement('div');
+        const optionDiv = document.createElement('button');
+        optionDiv.type = 'button';
+        optionDiv.setAttribute('aria-pressed', 'false');
         optionDiv.className = 'option';
         
         const letter = String.fromCharCode(65 + index); // A, B, C, D
         
         optionDiv.innerHTML = `
             <span class="option-letter">${letter}</span>
-            <span class="option-text">${text}</span>
+            <span class="option-text">${escapeHtml(text)}</span>
         `;
         
         optionDiv.addEventListener('click', () => handleOptionClick(index, mode));
@@ -264,10 +304,11 @@ window.addEventListener('DOMContentLoaded', () => {
         const options = optionsContainer.querySelectorAll('.option');
         
         // Deshabilitar totes les opcions
-        options.forEach(opt => opt.classList.add('disabled'));
+        options.forEach(opt => { opt.classList.add('disabled'); opt.disabled = true; });
         
         // Marcar la resposta seleccionada
         options[selectedIndex].classList.add('selected');
+        options[selectedIndex].setAttribute('aria-pressed', 'true');
         
         // Marcar la resposta correcta
         options[currentQuestion.correct].classList.add('correct');
@@ -284,7 +325,7 @@ window.addEventListener('DOMContentLoaded', () => {
         feedbackDiv.className = 'feedback show ' + (isCorrect ? 'correct' : 'incorrect');
         feedbackDiv.innerHTML = `
             <div class="feedback-title">${isCorrect ? 'Correcte' : 'Incorrecte'}</div>
-            <div class="feedback-text">${currentQuestion.explanation}</div>
+            <div class="feedback-text">${escapeHtml(currentQuestion.explanation)}</div>
         `;
         
         // Mostrar botó següent
@@ -299,10 +340,11 @@ window.addEventListener('DOMContentLoaded', () => {
         const options = optionsContainer.querySelectorAll('.option');
         
         // Treure la selecció anterior
-        options.forEach(opt => opt.classList.remove('selected'));
+        options.forEach(opt => { opt.classList.remove('selected'); opt.setAttribute('aria-pressed', 'false'); });
         
         // Marcar la nova selecció
         options[selectedIndex].classList.add('selected');
+        options[selectedIndex].setAttribute('aria-pressed', 'true');
         
         // Guardar la resposta
         userAnswers[currentQuestionIndex] = selectedIndex;
@@ -357,21 +399,25 @@ window.addEventListener('DOMContentLoaded', () => {
             resultItem.innerHTML = `
                 <div class="tags">${question.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
                 <div class="result-question">
-                    ${index + 1}. ${question.question}
+                    ${index + 1}. ${escapeHtml(question.question)}
                 </div>
                 <div class="result-answer">
-                    <strong>La teva resposta:</strong> ${userAnswerText}
+                    <strong>La teva resposta:</strong> ${escapeHtml(userAnswerText)}
                 </div>
                 ${!isCorrect ? `
                     <div class="result-answer">
-                        <strong>Resposta correcta:</strong> ${question.options[question.correct]}
+                        <strong>Resposta correcta:</strong> ${escapeHtml(question.options[question.correct])}
                     </div>
                 ` : ''}
                 <div class="result-explanation">
-                    ${question.explanation}
+                    ${escapeHtml(question.explanation)}
                 </div>
             `;
             
+            const linkContainer = document.createElement('p');
+            linkContainer.className = 'theory-return';
+            renderTheoryLink(linkContainer, question);
+            resultItem.appendChild(linkContainer);
             resultsList.appendChild(resultItem);
         });
     }
@@ -386,3 +432,4 @@ window.addEventListener('DOMContentLoaded', () => {
     examNextBtn.addEventListener('click', goToNextQuestion);
     restartBtn.addEventListener('click', goToStart);
 });
+

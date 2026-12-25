@@ -1,91 +1,50 @@
-# Màquines simple, física en acció 
+# Física en acció — Energia i màquines simples
 
-Aplicació web educativa per generar exercicis aleatoris de Tecnologia i Digitalització per a 3r d'ESO.
+Recurs d'aprenentatge autònom i ampliació de Tecnologia i Digitalització per a 3r d'ESO. Sense registre i sense instal·lació.
 
-## Contingut
+## Com funciona
 
-L'aplicació té dos blocs d'exercicis independents:
-- **Màquines simples** (66 preguntes): palanques (amb els tres graus), plans inclinats, politges i polispasts (`questions-maquines.js`)
-- **Treball, potència i rendiment** (39 preguntes): transformacions d'energia, treball, potència i rendiment (`questions-energia.js`)
+- `index.html`: portada amb set mòduls de teoria.
+- `teoria/`: energia, treball, potència, rendiment, palanques, pla inclinat i politges. Cada lliçó incorpora teoria breu, fórmules, exemples resolts, una comprovació conceptual i un repte d'ampliació.
+- `practica.html`: els 105 exercicis autocorrectius del banc original, revisats. Mode pràctica amb retroacció immediata i autoavaluació de fins a cinc preguntes.
+- `questions-energia.js` (39) i `questions-maquines.js` (66): bancs de preguntes.
+- `questions.js` i `script.js`: configuració, filtres i lògica dels exercicis.
+- `styles.css`, `learning.css` i `theme.js`: estils i tema compartit.
 
-Cada pregunta porta **etiquetes (tags)** que indiquen de què va (tema i tipus de càlcul). Es mostren sobre la pregunta i es poden usar com a filtre a la pantalla d'inici.
-- Tots els conceptes es presenten en **escenaris propers als alumnes de 14-15 anys**
+Cada mòdul enllaça a la pràctica filtrada corresponent. Exemple: `practica.html?bloc=maquines&tema=palanca`.
 
-## Aspecte
+## Convencions científiques
 
-Disseny minimalista, sense imatges ni emoticones, amb tema clar i fosc. Segueix el tema del dispositiu i es pot canviar amb el botó de dalt a la dreta; l'elecció es recorda al navegador.
+- g = 10 m/s² com a aproximació didàctica.
+- Massa en kg, força i pes en N, treball i energia en J, potència en W.
+- Màquines simples ideals si no es diu el contrari; plans inclinats de pendent constant, força paral·lela al pla i moviment uniforme.
+- En polispasts ideals, AM = nombre de trams sustentadors verticals del conjunt mòbil. AM = 2n només en muntatges amb dos trams per politja mòbil.
+- El treball útil d'una màquina ideal és igual al d'entrada; una màquina no estalvia treball.
 
-## Modes de joc
+## Desenvolupament i proves
 
-### Mode Pràctica
-- Una pregunta a la vegada
-- Feedback immediat després de respondre
-- Explicació detallada de la resposta correcta
-- Perfecte per aprendre i practicar
+No cal cap procés de compilació. Per provar localment:
 
-### Mode Examen
-- 5 preguntes aleatòries
-- Sense feedback fins al final
-- Resultats i explicacions al finalitzar
-- Ideal per avaluar coneixements
-
-## Estructura del projecte
-
+```sh
+python3 -m http.server 8000
 ```
-fisica-en-accio/
-├── index.html # Pàgina principal
-├── styles.css # Estils i disseny
-├── questions-maquines.js # Preguntes de màquines simples
-├── questions-energia.js # Preguntes de treball, potència i rendiment
-├── questions.js # Configuració dels blocs i funcions auxiliars
-├── script.js # Lògica de l'aplicació
-└── README.md # Aquest fitxer
+
+Obre http://localhost:8000. Per verificar el banc de preguntes i els enllaços:
+
+```sh
+node tests/questions.test.js
+node tests/quiz-flow.test.js
+python3 tests/links_test.py
 ```
+
+L'autoavaluació és formativa: les respostes es troben al codi i no és un examen securitzat.
 
 ## Personalització
 
-### Afegir noves preguntes
+Afegeix preguntes a un dels bancs amb les propietats `question`, `options` (quatre opcions), `correct` (índex 0–3), `tags` i `explanation`. Els temes principals es defineixen a `questions.js`. Revisa les hipòtesis i els distractors, i executa les proves.
 
-Obre `questions-maquines.js` o `questions-energia.js` (segons el bloc) i afegeix noves preguntes seguint aquest format:
-
-```javascript
-{
-    question: "Text de la pregunta?",
-    options: [
-        "Opció A",
-        "Opció B",
-        "Opció C",
-        "Opció D"
-    ],
-    correct: 0, // Índex de la resposta correcta (0-3)
-    tags: ["palanca", "força"], // el primer és el tema; la resta, el tipus de càlcul
-    explanation: "Explicació de per què aquesta és la resposta correcta."
-}
-```
-
-Els temes de cada bloc es defineixen a `BLOCS` (`questions.js`); qualsevol altra etiqueta apareix al filtre com a «Tipus de càlcul».
-
-### Modificar el nombre de preguntes del mode examen
-
-Al fitxer `script.js`, a `startExamMode`, canvia el 5 de `getRandomQuestions(5, getPool())` pel número que vulguis (i el text del botó a `updatePoolInfo`).
-
-## Per a professors
-
-Aquest material és ideal per:
-- Reforç de conceptes a classe
-- Deures interactius
-- Preparació d'exàmens
-- Avaluació formativa
-- Aprenentatge autònom dels alumnes
+La web manté el tema clar/fosc al navegador i l'estadística de visites GoatCounter de la portada original. No inclou comptes d'alumnat ni enviament de resultats.
 
 ## Llicència
 
-Aquest projecte és de lliure ús educatiu. Pots modificar-lo i adaptar-lo a les teves necessitats!
-
-## Contribucions
-
-Si vols afegir més preguntes o millorar l'aplicació:
-1. Fes un fork del repositori
-2. Crea les teves modificacions
-3. Envia un pull request
-
+Projecte de lliure ús educatiu, d'acord amb la intenció de l'autor expressada al README original. No s'ha assignat una llicència formal nova.
